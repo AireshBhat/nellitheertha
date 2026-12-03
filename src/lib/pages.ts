@@ -21,4 +21,4 @@ export const PAGES: PageEntry[] = [
 
 // Every address in the sitemap, in the order the earlier site listed them.
 export const SITEMAP: string[] = ['', 'temple/', 'history/', 'story/', 'cave/', 'sevas/', 'jaatre/', 'mantras/', 'gallery/',
-  'appeal/', 'visit/', 'brahmakalasha/', 'brahmakalasha/invitation/', 'brahmakalasha/committees/'];
+  'appeal/', 'visit/', 'brahmakalasha/', 'brahmakalasha/invitation/', 'brahmakalasha/committees/', 'updates/'];

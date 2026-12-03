@@ -1968,6 +1968,18 @@
   "One thing that strikes a visitor to the Jaatre is the sheer number of rituals and ceremonies associated with this event. Though it may appear superstitious to the “non-believer”, it is a fascinating experience. Simply put, the Jaatre is the instrument the villagers use to express their gratitude and respect to the Gods and Bhootas. They offer their prayers to the Gods and Bhootas and seek their continued protection and pray for good rains and harvests year after year.": {
    "kn": "ಜಾತ್ರೆಗೆ ಭೇಟಿ ನೀಡುವವರಿಗೆ ಗಮನ ಸೆಳೆಯುವ ಒಂದು ವಿಷಯವೆಂದರೆ ಈ ಕಾರ್ಯಕ್ರಮಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಆಚರಣೆಗಳು ಮತ್ತು ಸಮಾರಂಭಗಳ ಸಂಖ್ಯೆ. \"ನಂಬಿಕೆಯಿಲ್ಲದವರಿಗೆ\" ಇದು ಮೂಢನಂಬಿಕೆಯಂತೆ ಕಂಡರೂ, ಇದು ಒಂದು ಆಕರ್ಷಕ ಅನುಭವ. ಸರಳವಾಗಿ ಹೇಳುವುದಾದರೆ, ಜಾತ್ರೆ ಎಂದರೆ ಗ್ರಾಮಸ್ಥರು ದೇವರು ಮತ್ತು ದೈವಗಳಿಗೆ ತಮ್ಮ ಕೃತಜ್ಞತೆ ಮತ್ತು ಗೌರವವನ್ನು ವ್ಯಕ್ತಪಡಿಸಲು ಬಳಸುವ ಸಾಧನ. ಅವರು ದೇವರು ಮತ್ತು ದೈವಗಳಿಗೆ ತಮ್ಮ ಪ್ರಾರ್ಥನೆಗಳನ್ನು ಸಲ್ಲಿಸುತ್ತಾರೆ ಮತ್ತು ಅವರ ನಿರಂತರ ರಕ್ಷಣೆಗಾಗಿ ಮತ್ತು ವರ್ಷದಿಂದ ವರ್ಷಕ್ಕೆ ಉತ್ತಮ ಮಳೆ ಮತ್ತು ಬೆಳೆಗಳಿಗಾಗಿ ಪ್ರಾರ್ಥಿಸುತ್ತಾರೆ.",
    "from": "sarvam-translate:v1, corrected in review: ಹೊಳೆಯುವ (\"shining\") should be ಗಮನ ಸೆಳೆಯುವ (\"strikes\"); Bhootas are ದೈವಗಳು."
+  },
+  "Updates": {
+   "kn": "ಪ್ರಕಟಣೆಗಳು",
+   "from": "sarvam-105b, corrected by hand: it gave ಅಪ್‌ಡೇಟ್‌ಗಳು (the English word); ಪ್ರಕಟಣೆಗಳು, as the updates’ own labels"
+  },
+  "Notices from the temple during the Brahmakalasha, newest first.": {
+   "kn": "ಬ್ರಹ್ಮಕಲಶದ ಸಮಯದಲ್ಲಿ ದೇವಾಲಯದ ಪ್ರಕಟಣೆಗಳು, ಹೊಸದು ಮೊದಲು.",
+   "from": "sarvam-105b, corrected by hand: ಹೊರಡಲಾದ is not the form (ಹೊರಡಿಸಲಾದ); simplified to ದೇವಾಲಯದ ಪ್ರಕಟಣೆಗಳು"
+  },
+  "The programme, day by day": {
+   "kn": "ಪ್ರತಿ ದಿನದ ಕಾರ್ಯಕ್ರಮಗಳು",
+   "from": "sarvam-105b, corrected by hand: ದಿನದಿಂದ ದಿನಕ್ಕೆ reads “from day to day” (growing); each day’s programme"
   }
  }
 }

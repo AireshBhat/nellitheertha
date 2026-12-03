@@ -1,0 +1,157 @@
+// Updates: short notices from the temple during the Brahmakalasha ("The Brahmakalashabhisheka now begins at 10:40 AM").
+// The editors post them through the update bot (scripts/updates.ts), which writes src/content/updates.json. This file
+// checks that data and draws it, for the build (pages/updates, the Brahmakalasha page, the home page's panel) and for
+// the browser (scripts/updates.ts redraws when /updates.json changes), so both always draw the same thing.
+// Plain TypeScript with no Astro imports, so the bot's tool can run it in Node.
+import { clockKn } from './kn-words.ts';
+
+export interface Post {
+  id: string;          // 20261225-0942, or 20261225-0942-2 for a second post in the same minute
+  at: string;          // when it was published, Indian time: 2026-12-25T09:42:00+05:30
+  en: string;
+  kn: string;
+  kn_from?: string;    // who wrote the Kannada: "editor", or the Sarvam model that translated the English
+  pinned?: boolean;    // kept on the home page until unpinned
+  edited?: string | null;
+}
+export interface Updates { posts: Post[] }
+
+export const LIMITS = { enMin: 3, enMax: 300, knMax: 700, pinned: 3 };
+const ID = /^\d{8}-\d{4}(-\d+)?$/;
+const AT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?\+05:30$/;
+const URL_RE = /https?:\/\/[^\s<>"']+/g;
+const KANNADA = /[ಀ-೿]/;
+
+const linkProblems = (name: string, s: string) => {
+  const out: string[] = [], links = s.match(URL_RE) ?? [];
+  if (/[<>]/.test(s)) out.push(`the ${name} has < or >: plain text only`);
+  if (links.length > 1) out.push(`the ${name} has ${links.length} links; one at most`);
+  if (links.some((l) => !l.startsWith('https://'))) out.push(`the ${name} has a link that is not https://`);
+  return out;
+};
+/** The problems with an update's English on its own, or none. */
+export function englishProblems(en: string): string[] {
+  const e = en.trim(), out: string[] = [];
+  if (e.length < LIMITS.enMin) out.push('the English is empty or too short');
+  if (e.length > LIMITS.enMax) out.push(`the English is ${e.length} characters; keep it to ${LIMITS.enMax}`);
+  return [...out, ...linkProblems('English', e)];
+}
+/** The problems with one post's text, or none. Shared with the bot's tool, so it refuses what the build would. */
+export function textProblems(en: string, kn: string): string[] {
+  const k = kn.trim(), out = englishProblems(en);
+  if (!KANNADA.test(k)) out.push('the Kannada has no Kannada letters');
+  if (k.length > LIMITS.knMax) out.push(`the Kannada is ${k.length} characters; keep it to ${LIMITS.knMax}`);
+  out.push(...linkProblems('Kannada', k));
+  if ((en.trim().match(URL_RE) ?? []).join() !== (k.match(URL_RE) ?? []).join()) out.push('the English and the Kannada must have the same link');
+  return out;
+}
+
+/** The updates file, checked. A bad file throws, naming the post and the problem, so the build stops. */
+export function checkUpdates(data: unknown): Updates {
+  const posts = (data as Updates)?.posts;
+  if (!Array.isArray(posts)) throw new Error('updates: the file must be { "posts": [...] }');
+  const ids = new Set<string>();
+  for (const [i, p] of posts.entries()) {
+    const where = `updates: post ${i + 1}${p?.id ? ` (${p.id})` : ''}`;
+    if (typeof p?.id !== 'string' || !ID.test(p.id)) throw new Error(`${where}: id must look like 20261225-0942`);
+    if (ids.has(p.id)) throw new Error(`${where}: the id is used twice`);
+    ids.add(p.id);
+    if (typeof p.at !== 'string' || !AT.test(p.at) || Number.isNaN(Date.parse(p.at))) throw new Error(`${where}: at must be a time like 2026-12-25T09:42:00+05:30`);
+    if (typeof p.en !== 'string' || typeof p.kn !== 'string') throw new Error(`${where}: en and kn must both be text`);
+    const problems = textProblems(p.en, p.kn);
+    if (problems.length) throw new Error(`${where}: ${problems.join('; ')}`);
+    if (p.pinned !== undefined && typeof p.pinned !== 'boolean') throw new Error(`${where}: pinned must be true or false`);
+  }
+  const pinned = posts.filter((p) => p.pinned).length;
+  if (pinned > LIMITS.pinned) throw new Error(`updates: ${pinned} posts are pinned; ${LIMITS.pinned} at most`);
+  return { posts: [...posts].sort((a, b) => Date.parse(a.at) - Date.parse(b.at)) };
+}
+
+// ---------- time, always the wall clock in India ----------
+const IST = 330 * 60000, HOUR = 3600000;
+const wall = (at: string) => new Date(Date.parse(at) + IST); // read with getUTC*
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTHS_KN = ['ಜನವರಿ', 'ಫೆಬ್ರವರಿ', 'ಮಾರ್ಚ್', 'ಏಪ್ರಿಲ್', 'ಮೇ', 'ಜೂನ್', 'ಜುಲೈ', 'ಆಗಸ್ಟ್', 'ಸೆಪ್ಟೆಂಬರ್', 'ಅಕ್ಟೋಬರ್', 'ನವೆಂಬರ್', 'ಡಿಸೆಂಬರ್'];
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const WEEKDAYS_KN = ['ಭಾನುವಾರ', 'ಸೋಮವಾರ', 'ಮಂಗಳವಾರ', 'ಬುಧವಾರ', 'ಗುರುವಾರ', 'ಶುಕ್ರವಾರ', 'ಶನಿವಾರ'];
+
+/** The day in India, 2026-12-25, for grouping. */
+export const dayOf = (at: string) => wall(at).toISOString().slice(0, 10);
+const minuteOf = (at: string) => { const d = wall(at); return d.getUTCHours() * 60 + d.getUTCMinutes(); };
+/** "9:42 AM" and "ಬೆಳಗ್ಗೆ 9:42", as the programme writes times. */
+export function timeEn(at: string): string {
+  const m = minuteOf(at), h = Math.floor(m / 60);
+  return `${(h % 12) || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+}
+export const timeKn = (at: string) => clockKn(minuteOf(at)).join(' ');
+/** "Friday 25 December" and "ಡಿಸೆಂಬರ್ 25, ಶುಕ್ರವಾರ", as the programme's days are written. */
+export function dateEn(at: string): string { const d = wall(at); return `${WEEKDAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`; }
+export function dateKn(at: string): string { const d = wall(at); return `${MONTHS_KN[d.getUTCMonth()]} ${d.getUTCDate()}, ${WEEKDAYS_KN[d.getUTCDay()]}`; }
+
+// ---------- which updates show where ----------
+/** Newest first, and none from after `now` (a ?now= preview of an earlier moment). */
+export const newestFirst = (posts: Post[], now = Infinity) => posts.filter((p) => Date.parse(p.at) <= now).sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+/** The home page's panel: the newest update if it is under 24 hours old, and the newest pinned one. Two at most. */
+export function forHome(posts: Post[], now: number): Post[] {
+  const list = newestFirst(posts, now);
+  const fresh = list.find((p) => now - Date.parse(p.at) < 24 * HOUR);
+  const pinned = list.find((p) => p.pinned && p !== fresh);
+  return [fresh, pinned].filter((p): p is Post => Boolean(p));
+}
+/** Under 30 minutes old: its drop ripples once when it first appears. */
+export const isFresh = (p: Post, now: number) => now - Date.parse(p.at) < HOUR / 2 && now >= Date.parse(p.at);
+
+// ---------- drawing ----------
+export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/** Plain text with its one link made a link, shown without https:// so it reads and wraps on a phone. */
+export function textHtml(s: string): string {
+  let out = '', at = 0;
+  for (const m of s.trim().matchAll(URL_RE)) {
+    const url = m[0].replace(/[.,;:!?)]+$/, '');
+    out += esc(s.trim().slice(at, m.index)) + `<a href="${esc(url)}" rel="noopener">${esc(url.replace(/^https:\/\//, ''))}</a>`;
+    at = m.index! + url.length;
+  }
+  return (out + esc(s.trim().slice(at))).replace(/\n+/g, '<br>');
+}
+/** English and Kannada side by side; the language switch shows one (styles: .en-only, .kn-only). */
+export const both = (en: string, kn: string) => `<span class="en-only">${en}</span><span class="kn-only" lang="kn">${kn}</span>`;
+
+export const WORDS = {
+  update: ['UPDATE', 'ಪ್ರಕಟಣೆ'],
+  updates: ['Updates', 'ಪ್ರಕಟಣೆಗಳು'],
+  all: ['All updates', 'ಎಲ್ಲಾ ಪ್ರಕಟಣೆಗಳು'],
+  none: ['No updates yet.', 'ಇನ್ನೂ ಯಾವುದೇ ಪ್ರಕಟಣೆಗಳಿಲ್ಲ.'],
+} as const;
+const DROP = '<svg viewBox="0 0 18 24" aria-hidden="true"><path d="M9 1C9 1 2 11 2 16a7 7 0 0 0 14 0C16 11 9 1 9 1Z"/></svg>';
+
+/** The home page's panel: a label with the water-drop mark and the time, then the words. The date is added when the
+ *  update is not from today (a pinned one, or no `now` at build time). */
+export function homeHtml(posts: Post[], now?: number, fresh: (p: Post) => boolean = () => false): string {
+  const today = now === undefined ? null : dayOf(new Date(now).toISOString());
+  const items = posts.map((p) => {
+    const sameDay = dayOf(p.at) === today;
+    const en = `${WORDS.update[0]} · ${sameDay ? '' : `${dateEn(p.at).split(' ').slice(1).join(' ')}, `}${timeEn(p.at)}`;
+    const kn = `${WORDS.update[1]} · ${sameDay ? '' : `${dateKn(p.at).split(',')[0]}, `}${timeKn(p.at)}`;
+    return `<li class="news-item${fresh(p) ? ' fresh' : ''}" data-id="${esc(p.id)}">`
+      + `<p class="news-label"><span class="news-drop">${DROP}</span><time datetime="${esc(p.at)}">${both(esc(en), esc(kn))}</time></p>`
+      + `<p class="news-text">${both(textHtml(p.en), textHtml(p.kn))}</p></li>`;
+  }).join('');
+  return `<ul class="news-list">${items}</ul>`;
+}
+
+/** A list of updates set like the programme: the time in the left column (and the day under it, when `dates`). */
+export function logHtml(posts: Post[], dates: boolean, fresh: (p: Post) => boolean = () => false): string {
+  const items = posts.map((p) => `<li class="${fresh(p) ? 'fresh' : ''}" data-id="${esc(p.id)}"><span class="t"><time datetime="${esc(p.at)}">${both(esc(timeEn(p.at)), esc(timeKn(p.at)))}</time>`
+    + (dates ? `<small>${both(esc(dateEn(p.at)), esc(dateKn(p.at)))}</small>` : '')
+    + `</span><span class="x">${both(textHtml(p.en), textHtml(p.kn))}</span></li>`).join('');
+  return `<ol class="prog news-log">${items}</ol>`;
+}
+
+/** The updates page: every update, grouped by day, newest first. */
+export function pageHtml(posts: Post[], fresh: (p: Post) => boolean = () => false): string {
+  if (!posts.length) return `<p class="news-none">${both(WORDS.none[0], WORDS.none[1])}</p>`;
+  const days = new Map<string, Post[]>();
+  for (const p of posts) days.set(dayOf(p.at), [...(days.get(dayOf(p.at)) ?? []), p]);
+  return [...days].map(([day, list]) => `<section class="day news-day" id="day-${day}" aria-labelledby="day-${day}-title">`
+    + `<h2 id="day-${day}-title">${both(esc(dateEn(list[0].at)), esc(dateKn(list[0].at)))}</h2>${logHtml(list, false, fresh)}</section>`).join('');
+}

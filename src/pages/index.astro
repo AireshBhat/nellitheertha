@@ -3,6 +3,7 @@
 import Page from '../layouts/Page.astro';
 import PageIndex from '../components/PageIndex.astro';
 import Both from '../components/Both.astro';
+import Updates from '../components/Updates.astro';
 import { byDate, posters, programme } from '../lib/brahmakalasha';
 import { liveData } from '../lib/live';
 import { keyOf, type KnDict } from '../lib/kn';
@@ -62,6 +63,7 @@ const JSON_LD = {"@context": "https://schema.org", "@graph": [{"@type": "HinduTe
         <div class="festival-present">
           <p class="eyebrow" data-live="eyebrow"><Both en="20 TO 30 DECEMBER 2026" kn={k('20 TO 30 DECEMBER 2026')} /></p>
           <h2 id="present-title" data-live="title"><Both en="Brahmakalasha 2026" kn={k('Brahmakalasha 2026')} /></h2>
+          <Updates kind="home" />
           <div class="countdown">
             <p class="count" aria-live="off"><span class="count-n" data-live="count"></span> <span class="count-unit" data-live="unit"><Both en="days" kn={KN.days} /></span></p>
             <p class="count-of">to the Brahmakalashabhisheka</p>

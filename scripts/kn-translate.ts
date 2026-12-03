@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { PAGES } from '../src/lib/pages.ts';
+import { GLOSSARY } from './sarvam.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const envFile = path.join(root, '..', '.env');
@@ -19,28 +20,6 @@ const opt = (name: string) => flags.flatMap((f, i) => (f === name ? [flags[i + 1
 const skip = opt('--skip'), only = opt('--only');
 const dictFile = path.join(root, 'src/content/kn-site.json');
 const dict = JSON.parse(fs.readFileSync(dictFile, 'utf8'));
-
-// The temple's own Kannada forms, from the patrike where it has them.
-const GLOSSARY = `Sri Kshetra Nellitheertha = ಶ್ರೀ ಕ್ಷೇತ್ರ ನೆಲ್ಲಿತೀರ್ಥ; Nellitheertha = ನೆಲ್ಲಿತೀರ್ಥ
-Sri Somanatheshwara Guhalaya, Sri Somanatheshwara Cave Temple = ಶ್ರೀ ಸೋಮನಾಥೇಶ್ವರ ಗುಹಾಲಯ (never ದೇವಸ್ಥಾನ for this name)
-cave temple = ಗುಹಾಲಯ; the temple (in general) = ದೇವಾಲಯ; cave = ಗುಹೆ
-Sri Somanatheshwara = ಶ್ರೀ ಸೋಮನಾಥೇಶ್ವರ; Somanatha = ಸೋಮನಾಥ; Sri Devaru = ಶ್ರೀ ದೇವರು; Lord Shiva = ಶಿವ
-Mahaganapati = ಮಹಾಗಣಪತಿ; Jabali Maharshi, Sage Jabali = ಜಾಬಾಲಿ ಮಹರ್ಷಿ; Brindavana = ಬೃಂದಾವನ
-Linga, Lingam = ಲಿಂಗ; Saligrama = ಸಾಲಿಗ್ರಾಮ; Ardhanareeshwara = ಅರ್ಧನಾರೀಶ್ವರ; Antar Ganga = ಅಂತರ್ಗಂಗೆ; Ganga = ಗಂಗೆ
-bhoota, bhootas (the spirit deities) = ದೈವ, ದೈವಗಳು; Bhoota Kola = ಭೂತಕೋಲ; ganas = ಗಣಗಳು
-Pili-Chamundi = ಪಿಲಿಚಾಮುಂಡಿ; Kshetrapala = ಕ್ಷೇತ್ರಪಾಲ; Raktheshwari = ರಕ್ತೇಶ್ವರಿ; Doomavathy = ಧೂಮಾವತಿ
-Brahmakalasha = ಬ್ರಹ್ಮಕಲಶ; Brahmakalashabhisheka = ಬ್ರಹ್ಮಕಲಶಾಭಿಷೇಕ; Ashtabandha = ಅಷ್ಟಬಂಧ
-Sakruth Pavitra Naga Brahma Mandalotsava = ಸಕೃತ್ಪವಿತ್ರ ನಾಗಬ್ರಹ್ಮ ಮಂಡಲೋತ್ಸವ; Nagabrahma Mandala Seve = ನಾಗಬ್ರಹ್ಮ ಮಂಡಲ ಸೇವೆ
-Varshavadhi Jatre = ವರ್ಷಾವಧಿ ಜಾತ್ರೆ; jaatre, jatre = ಜಾತ್ರೆ; Kumbha Lagna = ಕುಂಭ ಲಗ್ನ
-Jeernoddhara, Jeernodhara, Jirnoddhara (renovation) = ಜೀರ್ಣೋದ್ಧಾರ; Samiti, committee = ಸಮಿತಿ
-Nagappa Kere = ನಾಗಪ್ಪ ಕೆರೆ; kere, pond = ಕೆರೆ; Nagavana = ನಾಗವನ; Nagabana = ನಾಗಬನ
-Kompadavu = ಕೊಂಪದವು; Neerude = ನೀರುಡೆ; Kateel = ಕಟೀಲು; Bajpe = ಬಜಪೆ; Mangalore, Mangaluru = ಮಂಗಳೂರು
-Dakshina Kannada, D.K. = ದಕ್ಷಿಣ ಕನ್ನಡ; Mulki = ಮುಲ್ಕಿ; Moodabidri, Moodabidare = ಮೂಡುಬಿದಿರೆ; Udupi = ಉಡುಪಿ; Aikala = ಐಕಳ
-Tulu = ತುಳು; Tulu-naadu = ತುಳುನಾಡು; Chowta = ಚೌಟ; Dhanur Masa = ಧನುರ್ಮಾಸ; Tula Sankramana = ತುಲಾ ಸಂಕ್ರಮಣ
-seva, seve = ಸೇವೆ; pooja, pooje = ಪೂಜೆ; Mahapooje = ಮಹಾಪೂಜೆ; prasada = ಪ್ರಸಾದ; Annadana = ಅನ್ನದಾನ; Annasantarpane = ಅನ್ನಸಂತರ್ಪಣೆ
-Yakshagana = ಯಕ್ಷಗಾನ; Archaka = ಅರ್ಚಕರು; Sri = ಶ್ರೀ; Smt = ಶ್ರೀಮತಿ; Dr = ಡಾ.; AD (a year) = ಕ್ರಿ.ಶ.
-Times as the patrike writes them: 6:00 AM = ಬೆಳಗ್ಗೆ 6:00; 1:30 PM = ಮಧ್ಯಾಹ್ನ 1:30; 5:00 PM = ಸಂಜೆ 5:00; 8:00 PM = ರಾತ್ರಿ 8:00
-Keep as written: web addresses, email addresses, phone numbers, account numbers, IFSC, UPI, PDF.`;
 
 const SYSTEM = `You translate the English website of Sri Somanatheshwara Guhalaya, Sri Kshetra Nellitheertha, a cave temple in Kompadavu village near Mangaluru (Dakshina Kannada), into Kannada for the temple's devotees.
 Rules:
