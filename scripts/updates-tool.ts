@@ -195,7 +195,11 @@ export async function list(n = 10) {
   return { posts: posts.map((p) => ({ id: p.id, at: p.at, en: p.en, kn: p.kn, ...(p.pinned ? { pinned: true } : {}) })) };
 }
 
-export const LIVE = 'https://nellitheertha.in/updates/';
+// Where the update will show: the live site, or the Vercel preview of another branch (a rehearsal).
+const branch = setting('UPDATES_BRANCH', 'main')!;
+export const LIVE = setting('UPDATES_LOCAL') ? `the local file ${setting('UPDATES_LOCAL')}`
+  : branch === 'main' ? 'https://nellitheertha.in/updates/'
+  : `https://nellitheertha-git-${branch.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-aireshbhats-projects.vercel.app/updates/`;
 
 // ---------- the command line ----------
 async function main(argv: string[]) {
