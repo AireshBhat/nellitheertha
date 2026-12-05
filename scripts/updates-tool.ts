@@ -4,7 +4,7 @@
 // none, and commits the one file to GitHub. Vercel then builds the site in about a minute.
 //
 //   node scripts/updates-tool.ts prepare "<English>" [--kn "<Kannada>"]   check it and get the Kannada; changes nothing
-//   node scripts/updates-tool.ts publish "<English>" [--kn "<Kannada>"] [--pin]
+//   node scripts/updates-tool.ts publish "<English>" [--kn "<Kannada>"] [--kn-from "<who wrote it>"] [--pin]
 //   node scripts/updates-tool.ts edit <id> "<English>" [--kn "<Kannada>"]
 //   node scripts/updates-tool.ts remove <id>
 //   node scripts/updates-tool.ts pin <id> | unpin <id>
@@ -206,11 +206,11 @@ async function main(argv: string[]) {
   const [command, ...rest] = argv;
   const flag = (name: string) => { const i = rest.indexOf(name); if (i < 0) return undefined; const v = rest[i + 1]; rest.splice(i, 2); return v; };
   const has = (name: string) => { const i = rest.indexOf(name); if (i < 0) return false; rest.splice(i, 1); return true; };
-  const kn = flag('--kn'), pinned = has('--pin');
+  const kn = flag('--kn'), knFrom = flag('--kn-from'), pinned = has('--pin');
   switch (command) {
     case 'prepare': return prepare(rest.join(' '), kn);
-    case 'publish': return { ...(await publish(rest.join(' '), kn, pinned)), live: LIVE };
-    case 'edit': return { ...(await edit(rest[0], rest.slice(1).join(' '), kn)), live: LIVE };
+    case 'publish': return { ...(await publish(rest.join(' '), kn, pinned, knFrom)), live: LIVE };
+    case 'edit': return { ...(await edit(rest[0], rest.slice(1).join(' '), kn, knFrom)), live: LIVE };
     case 'remove': return remove(rest[0]);
     case 'pin': case 'unpin': return pin(rest[0], command === 'pin');
     case 'list': return list(Number(rest[0]) || 10);
