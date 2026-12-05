@@ -1,0 +1,36 @@
+{
+ "note": "Invented updates with a video or a photo, for tests/updates-media.mjs. The files are served from tests/fixtures/media/ by the test. They are never published.",
+ "posts": [
+  {
+   "id": "20261223-1000",
+   "at": "2026-12-23T10:00:00+05:30",
+   "en": "The invitation, in Kannada and English, for 100 days to the Brahmakalashabhisheka.",
+   "kn": "ಬ್ರಹ್ಮಕಲಶಾಭಿಷೇಕಕ್ಕೆ 100 ದಿನಗಳಿಗೆ, ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಆಮಂತ್ರಣ.",
+   "kn_from": "editor",
+   "media": { "kind": "video", "width": 1080, "height": 1920, "seconds": 27,
+    "poster": "https://test.public.blob.vercel-storage.com/d100-still.jpg",
+    "files": [ { "main": { "url": "https://test.public.blob.vercel-storage.com/d100-540.mp4", "bytes": 2621440 }, "light": { "url": "https://test.public.blob.vercel-storage.com/d100-360.mp4", "bytes": 1153434 } } ] }
+  },
+  {
+   "id": "20261224-1700",
+   "at": "2026-12-24T17:00:00+05:30",
+   "en": "The Naga mandala being drawn for the Nagabrahma Mandala Seve.",
+   "kn": "ನಾಗಬ್ರಹ್ಮ ಮಂಡಲ ಸೇವೆಗಾಗಿ ನಾಗ ಮಂಡಲ ಬಿಡಿಸಲಾಗುತ್ತಿದೆ.",
+   "kn_from": "editor",
+   "media": { "kind": "photo", "width": 640, "height": 480, "src": "https://test.public.blob.vercel-storage.com/photo.jpg", "bytes": 18074 }
+  },
+  {
+   "id": "20261225-0800",
+   "at": "2026-12-25T08:00:00+05:30",
+   "en": "The programme for 25 December: the Brahmakalashabhisheka at 10:20 AM, in Kumbha Lagna, and the Nagabrahma Mandala Seve from 10:00 PM.",
+   "kn": "ಡಿಸೆಂಬರ್ 25ರ ಕಾರ್ಯಕ್ರಮಗಳು: ಬೆಳಗ್ಗೆ 10:20ಕ್ಕೆ ಕುಂಭ ಲಗ್ನದಲ್ಲಿ ಬ್ರಹ್ಮಕಲಶಾಭಿಷೇಕ, ರಾತ್ರಿ 10:00ರಿಂದ ನಾಗಬ್ರಹ್ಮ ಮಂಡಲ ಸೇವೆ.",
+   "kn_from": "editor",
+   "media": { "kind": "video", "width": 1080, "height": 1920, "seconds": 35,
+    "poster": "https://test.public.blob.vercel-storage.com/dec25-still.jpg",
+    "files": [
+     { "lang": "en", "main": { "url": "https://test.public.blob.vercel-storage.com/dec25-en-540.mp4", "bytes": 3197000 }, "light": { "url": "https://test.public.blob.vercel-storage.com/dec25-en-360.mp4", "bytes": 1534000 } },
+     { "lang": "kn", "main": { "url": "https://test.public.blob.vercel-storage.com/dec25-kn-540.mp4", "bytes": 3188000 }, "light": { "url": "https://test.public.blob.vercel-storage.com/dec25-kn-360.mp4", "bytes": 1529000 } }
+    ] }
+  }
+ ]
+}

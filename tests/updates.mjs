@@ -9,12 +9,16 @@ const b = await launch();
 let failed = 0;
 const check = (ok, what, got) => { console.log(`${ok ? 'PASS' : 'FAIL'}: ${what}${ok ? '' : `\n      got ${JSON.stringify(got)}`}`); if (!ok) failed++; };
 
+// Wait for the page's own scripts (not just the network): on a slow phone, or a busy machine, they run later.
+const ready = (p) => p.waitForFunction(() => (!document.querySelector('[data-updates]') || document.documentElement.classList.contains('updates-ready'))
+  && (!document.querySelector('.hero') || document.documentElement.classList.contains('home-ready')), null, { timeout: 120000 });
 async function page(url, { width = 390, js = true, lang } = {}) {
   const ctx = await b.newContext({ viewport: { width, height: 844 }, isMobile: width < 700, hasTouch: width < 700, javaScriptEnabled: js, timezoneId: 'Asia/Kolkata' });
   const p = await ctx.newPage();
   p.errors = [];
   p.on('pageerror', (e) => p.errors.push(e.message));
   await p.goto(url + (lang ? `${url.includes('?') ? '&' : '?'}lang=${lang}` : ''), { waitUntil: 'networkidle' });
+  if (js) await ready(p);
   return p;
 }
 // What a reader sees of the updates: each item's label and words, as shown (innerText leaves out the hidden language).
@@ -91,6 +95,7 @@ if (SAMPLE) {
     const q = await ctx.newPage();
     await q.clock.install({ time: new Date('2026-12-25T04:11:40Z') }); // 9:41:40 AM in India, 20 seconds before the 9:42 update
     await q.goto(SAMPLE, { waitUntil: 'networkidle' });
+    await ready(q);
     got = await home(q);
     check(got?.[0]?.id === '20261225-0942' && got?.[0]?.fresh, 'an update stamped 20 seconds ahead of the phone\'s clock still shows, and ripples', got);
     await ctx.close();
@@ -105,6 +110,7 @@ if (SAMPLE) {
   let served = sample;
   await p.route('**/updates.json', (r) => r.fulfill({ json: served }));
   await p.goto(SAMPLE, { waitUntil: 'networkidle' });
+  await ready(p);
   served = { posts: [...sample.posts, extra] };
   await p.clock.runFor(3 * 60000 + 1000);
   await p.waitForTimeout(300);

@@ -1,5 +1,5 @@
 // Updates: short notices from the temple during the Brahmakalasha ("The Brahmakalashabhisheka now begins at 10:40 AM").
-// The editors post them through the update bot (scripts/updates.ts), which writes src/content/updates.json. This file
+// The editors post them through the update bot (scripts/updates-tool.ts), which writes src/content/updates.json. This file
 // checks that data and draws it, for the build (pages/updates, the Brahmakalasha page, the home page's panel) and for
 // the browser (scripts/updates.ts redraws when /updates.json changes), so both always draw the same thing.
 // Plain TypeScript with no Astro imports, so the bot's tool can run it in Node.
@@ -13,8 +13,17 @@ export interface Post {
   kn_from?: string;    // who wrote the Kannada: "editor", or the Sarvam model that translated the English
   pinned?: boolean;    // kept on the home page until unpinned
   edited?: string | null;
+  media?: Media;       // one video or one photo; the words above become its caption
 }
 export interface Updates { posts: Post[] }
+/** A file in the media store (Vercel Blob), and its size, which is shown before anyone spends data on it. */
+export interface Stored { url: string; bytes: number }
+/** A video in two sizes: `main` (540p) and `light` (360p, for slow connections and data saver). With an English and a
+ *  Kannada version, the one matching the language switch plays. */
+export interface VideoFile { lang?: 'en' | 'kn'; main: Stored; light: Stored }
+export type Media =
+  | { kind: 'video'; width: number; height: number; seconds: number; poster: string; files: VideoFile[] }
+  | { kind: 'photo'; width: number; height: number; src: string; bytes?: number };
 
 export const LIMITS = { enMin: 3, enMax: 300, knMax: 700, pinned: 3 };
 const ID = /^\d{8}-\d{4}(-\d+)?$/;
@@ -46,6 +55,31 @@ export function textProblems(en: string, kn: string): string[] {
   return out;
 }
 
+// Media come only from the site's own media store (Vercel Blob) or from the site itself: never an address an editor or a
+// model typed in.
+const MEDIA_URL = /^(https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/|\/assets\/updates\/)[A-Za-z0-9._\/-]+$/;
+const stored = (u: unknown) => typeof u === 'string' && MEDIA_URL.test(u);
+const whole = (n: unknown) => Number.isInteger(n) && (n as number) > 0;
+/** The problems with an update's video or photo, or none. */
+export function mediaProblems(m: unknown): string[] {
+  const x = m as Record<string, any>, out: string[] = [];
+  if (!x || typeof x !== 'object') return ['media must be a video or a photo'];
+  if (!whole(x.width) || !whole(x.height)) out.push('media width and height must be whole numbers');
+  if (x.kind === 'photo') {
+    if (!stored(x.src)) out.push('the photo must be a file in the media store');
+  } else if (x.kind === 'video') {
+    if (!stored(x.poster)) out.push('the video\'s still must be a file in the media store');
+    if (typeof x.seconds !== 'number' || x.seconds <= 0 || x.seconds > 180) out.push('a video must be 3 minutes or shorter');
+    const files = x.files;
+    if (!Array.isArray(files) || files.length < 1 || files.length > 2) out.push('a video has one file, or one in English and one in Kannada');
+    else {
+      for (const f of files) if (!stored(f?.main?.url) || !stored(f?.light?.url) || !whole(f?.main?.bytes) || !whole(f?.light?.bytes)) out.push('each video needs a main and a light version in the media store, with their sizes');
+      if (files.length === 2 && files.map((f: VideoFile) => f?.lang).sort().join() !== 'en,kn') out.push('two video files must be one English and one Kannada');
+    }
+  } else out.push('media must be a video or a photo');
+  return out;
+}
+
 /** The updates file, checked. A bad file throws, naming the post and the problem, so the build stops. */
 export function checkUpdates(data: unknown): Updates {
   const posts = (data as Updates)?.posts;
@@ -61,6 +95,7 @@ export function checkUpdates(data: unknown): Updates {
     const problems = textProblems(p.en, p.kn);
     if (problems.length) throw new Error(`${where}: ${problems.join('; ')}`);
     if (p.pinned !== undefined && typeof p.pinned !== 'boolean') throw new Error(`${where}: pinned must be true or false`);
+    if (p.media !== undefined) { const m = mediaProblems(p.media); if (m.length) throw new Error(`${where}: ${m.join('; ')}`); }
   }
   const pinned = posts.filter((p) => p.pinned).length;
   if (pinned > LIMITS.pinned) throw new Error(`updates: ${pinned} posts are pinned; ${LIMITS.pinned} at most`);
@@ -124,11 +159,41 @@ export const WORDS = {
   all: ['All updates', 'ಎಲ್ಲಾ ಪ್ರಕಟಣೆಗಳು'],
   none: ['No updates yet.', 'ಇನ್ನೂ ಯಾವುದೇ ಪ್ರಕಟಣೆಗಳಿಲ್ಲ.'],
 } as const;
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.4 12z"/></svg>';
+export const MEDIA_WORDS = { play: ['Play video', 'ವೀಡಿಯೊ ನೋಡಿ'], photo: ['Open the photo', 'ಚಿತ್ರ ತೆರೆಯಿರಿ'], close: ['Close', 'ಮುಚ್ಚಿ'], failed: ['Couldn’t play. Try again.', 'ವೀಡಿಯೊ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'], file: ['Open the file', 'ಫೈಲ್ ತೆರೆಯಿರಿ'] } as const;
+/** "3.1 MB", "12 MB": what a tap will cost. */
+export const megabytes = (bytes: number) => { const m = bytes / 1048576; return `${m < 10 ? m.toFixed(1).replace(/\.0$/, '') : Math.round(m)} MB`; };
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+/** An update's video or photo. A video is its still, a play mark and "0:35 · 3 MB": nothing more is downloaded until it
+ *  is tapped (scripts/updates.ts then plays it in place). Without JavaScript the still is a link to the file. `slow`
+ *  (data saver, or a 2G or 3G connection) shows the light version's size, which is the one that will play. */
+export function mediaHtml(m: Media | undefined, slow = false): string {
+  if (!m) return '';
+  if (m.kind === 'photo') {
+    // The caption above says what is in it; the link's name says what a tap does.
+    return `<figure class="news-media news-photo"><a href="${esc(m.src)}"><span class="vh">${both(MEDIA_WORDS.photo[0], MEDIA_WORDS.photo[1])}</span><img src="${esc(m.src)}" alt="" width="${m.width}" height="${m.height}" loading="lazy" decoding="async"></a></figure>`;
+  }
+  const still = (f: VideoFile, label: string, cls: string, lang = '') => {
+    const meta = `${clock(m.seconds)} · ${megabytes((slow ? f.light : f.main).bytes)}`;
+    return `<a class="news-still${cls}"${lang} href="${esc(f.main.url)}" data-play data-main="${esc(f.main.url)}" data-light="${esc(f.light.url)}">`
+      + `<span class="news-frame"><img src="${esc(m.poster)}" alt="" width="${m.width}" height="${m.height}" loading="lazy" decoding="async"><span class="news-play">${PLAY}</span></span>`
+      + `<span class="news-meta">${label}${meta}</span></a>`;
+  };
+  const hidden = (s: string) => `<span class="vh">${s}, </span>`;
+  const byLang = (l: 'en' | 'kn') => m.files.find((f) => f.lang === l);
+  const en = byLang('en'), kn = byLang('kn');
+  const inner = en && kn
+    ? still(en, hidden(MEDIA_WORDS.play[0]), ' en-only') + still(kn, hidden(MEDIA_WORDS.play[1]), ' kn-only', ' lang="kn"')
+    : still(m.files[0], both(hidden(MEDIA_WORDS.play[0]), hidden(MEDIA_WORDS.play[1])), '');
+  // --ar for the shape, --r (width over height) so a playing video is never taller than the screen.
+  return `<figure class="news-media news-video" style="--ar:${m.width}/${m.height};--r:${(m.width / m.height).toFixed(4)}">${inner}</figure>`;
+}
+
 const DROP = '<svg viewBox="0 0 18 24" aria-hidden="true"><path d="M9 1C9 1 2 11 2 16a7 7 0 0 0 14 0C16 11 9 1 9 1Z"/></svg>';
 
 /** The home page's panel: a label with the water-drop mark and the time, then the words. The date is added when the
  *  update is not from today (a pinned one, or no `now` at build time). */
-export function homeHtml(posts: Post[], now?: number, fresh: (p: Post) => boolean = () => false): string {
+export function homeHtml(posts: Post[], now?: number, fresh: (p: Post) => boolean = () => false, slow = false): string {
   const today = now === undefined ? null : dayOf(new Date(now).toISOString());
   const items = posts.map((p) => {
     const sameDay = dayOf(p.at) === today;
@@ -136,24 +201,24 @@ export function homeHtml(posts: Post[], now?: number, fresh: (p: Post) => boolea
     const kn = `${WORDS.update[1]} · ${sameDay ? '' : `${dateKn(p.at).split(',')[0]}, `}${timeKn(p.at)}`;
     return `<li class="news-item${fresh(p) ? ' fresh' : ''}" data-id="${esc(p.id)}">`
       + `<p class="news-label"><span class="news-drop">${DROP}</span><time datetime="${esc(p.at)}">${both(esc(en), esc(kn))}</time></p>`
-      + `<p class="news-text">${both(textHtml(p.en), textHtml(p.kn))}</p></li>`;
+      + `<p class="news-text">${both(textHtml(p.en), textHtml(p.kn))}</p>${mediaHtml(p.media, slow)}</li>`;
   }).join('');
   return `<ul class="news-list">${items}</ul>`;
 }
 
 /** A list of updates set like the programme: the time in the left column (and the day under it, when `dates`). */
-export function logHtml(posts: Post[], dates: boolean, fresh: (p: Post) => boolean = () => false): string {
+export function logHtml(posts: Post[], dates: boolean, fresh: (p: Post) => boolean = () => false, slow = false): string {
   const items = posts.map((p) => `<li class="${fresh(p) ? 'fresh' : ''}" data-id="${esc(p.id)}"><span class="t"><time datetime="${esc(p.at)}">${both(esc(timeEn(p.at)), esc(timeKn(p.at)))}</time>`
     + (dates ? `<small>${both(esc(dateEn(p.at)), esc(dateKn(p.at)))}</small>` : '')
-    + `</span><span class="x">${both(textHtml(p.en), textHtml(p.kn))}</span></li>`).join('');
+    + `</span><div class="x">${both(textHtml(p.en), textHtml(p.kn))}${mediaHtml(p.media, slow)}</div></li>`).join('');
   return `<ol class="prog news-log">${items}</ol>`;
 }
 
 /** The updates page: every update, grouped by day, newest first. */
-export function pageHtml(posts: Post[], fresh: (p: Post) => boolean = () => false): string {
+export function pageHtml(posts: Post[], fresh: (p: Post) => boolean = () => false, slow = false): string {
   if (!posts.length) return `<p class="news-none">${both(WORDS.none[0], WORDS.none[1])}</p>`;
   const days = new Map<string, Post[]>();
   for (const p of posts) days.set(dayOf(p.at), [...(days.get(dayOf(p.at)) ?? []), p]);
   return [...days].map(([day, list]) => `<section class="day news-day" id="day-${day}" aria-labelledby="day-${day}-title">`
-    + `<h2 id="day-${day}-title">${both(esc(dateEn(list[0].at)), esc(dateKn(list[0].at)))}</h2>${logHtml(list, false, fresh)}</section>`).join('');
+    + `<h2 id="day-${day}-title">${both(esc(dateEn(list[0].at)), esc(dateKn(list[0].at)))}</h2>${logHtml(list, false, fresh, slow)}</section>`).join('');
 }

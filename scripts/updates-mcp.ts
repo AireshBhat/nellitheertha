@@ -31,9 +31,18 @@ const TOOLS: Record<string, Tool> = mode === 'read' ? {
 } : {
   publish_update: {
     description: 'Publish an update on nellitheertha.in (live in about a minute). Pass exactly the English and Kannada that prepare_update returned and the editor saw.',
-    properties: { english: text, kannada: text, kannada_from: from, pin: { type: 'boolean', description: 'Keep it on the home page until unpinned (standing notices such as parking).' } },
+    properties: {
+      english: text, kannada: text, kannada_from: from,
+      pin: { type: 'boolean', description: 'Keep it on the home page until unpinned (standing notices such as parking).' },
+      media_path: { ...text, description: 'The video or photo the editor attached, as the saved path Telegram gave you (in the Hermes cache). The English and Kannada are then its caption: what is in it, with every date and time.' },
+      still_at: { type: 'number', description: 'Optional: the second of the video to show as its still (default: a third of the way in).' },
+    },
     required: ['english', 'kannada'],
-    run: async (a) => ({ ...(await publish(String(a.english), String(a.kannada), a.pin === true, a.kannada_from ? String(a.kannada_from) : undefined)), live: LIVE }),
+    run: async (a) => ({
+      ...(await publish(String(a.english), String(a.kannada), a.pin === true, a.kannada_from ? String(a.kannada_from) : undefined,
+        { video: a.media_path ? String(a.media_path) : undefined, stillAt: typeof a.still_at === 'number' ? a.still_at : undefined }, true)),
+      live: LIVE,
+    }),
   },
   edit_update: {
     description: 'Correct the words of an update already published. Run prepare_update on the new English first and pass its English and Kannada.',
