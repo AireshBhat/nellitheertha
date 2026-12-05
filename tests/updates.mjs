@@ -2,7 +2,7 @@
 // languages, without JavaScript, and a new update arriving on a page that is already open.
 // usage: node tests/updates.mjs SAMPLE [EMPTY]
 //   SAMPLE  a build made with UPDATES_FILE=tests/fixtures/updates-sample.json (four invented updates, 23 to 25 Dec)
-//   EMPTY   a build with no updates (the real file before the festival), optional
+//   EMPTY   a build made with UPDATES_FILE=tests/fixtures/updates-empty.json (no updates), optional
 import { launch, base as slash } from './chrome.mjs';
 const [SAMPLE, EMPTY] = process.argv.slice(2).map((b) => b && slash(b));
 const b = await launch();
@@ -84,6 +84,17 @@ if (SAMPLE) {
   got = await p.evaluate(() => document.querySelectorAll('.news-log li').length);
   check(got === 4, 'without JavaScript: the updates page lists all four', got);
   await p.context().close();
+
+  // The clock that stamped an update can be a little ahead of the phone reading it: the update still shows.
+  {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, timezoneId: 'Asia/Kolkata' });
+    const q = await ctx.newPage();
+    await q.clock.install({ time: new Date('2026-12-25T04:11:40Z') }); // 9:41:40 AM in India, 20 seconds before the 9:42 update
+    await q.goto(SAMPLE, { waitUntil: 'networkidle' });
+    got = await home(q);
+    check(got?.[0]?.id === '20261225-0942' && got?.[0]?.fresh, 'an update stamped 20 seconds ahead of the phone\'s clock still shows, and ripples', got);
+    await ctx.close();
+  }
 
   // A page left open: a new update published meanwhile appears within three minutes, and ripples.
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, timezoneId: 'Asia/Kolkata' });

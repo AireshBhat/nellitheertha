@@ -23,7 +23,8 @@ import { forHome, homeHtml, isFresh, logHtml, newestFirst, pageHtml, type Post }
       const list = box.querySelector<HTMLElement>('[data-updates-list]');
       if (!list) continue;
       const kind = box.dataset.updates;
-      const chosen = kind === 'home' ? forHome(posts, t) : kind === 'recent' ? newestFirst(posts, t).slice(0, 3) : newestFirst(posts, t);
+      const upTo = fixed ?? Infinity; // only a ?now= preview leaves out later updates
+      const chosen = kind === 'home' ? forHome(posts, t, upTo) : kind === 'recent' ? newestFirst(posts, upTo).slice(0, 3) : newestFirst(posts, upTo);
       const draw = (f: (p: Post) => boolean) => (kind === 'home' ? homeHtml(chosen, t, f) : kind === 'recent' ? logHtml(chosen, true, f) : pageHtml(chosen, f));
       const plain = draw(() => false);
       if (plain !== list.dataset.drawn || chosen.some(fresh)) { list.innerHTML = draw(fresh); list.dataset.drawn = plain; }

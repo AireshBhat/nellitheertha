@@ -89,17 +89,19 @@ export function dateEn(at: string): string { const d = wall(at); return `${WEEKD
 export function dateKn(at: string): string { const d = wall(at); return `${MONTHS_KN[d.getUTCMonth()]} ${d.getUTCDate()}, ${WEEKDAYS_KN[d.getUTCDay()]}`; }
 
 // ---------- which updates show where ----------
-/** Newest first, and none from after `now` (a ?now= preview of an earlier moment). */
-export const newestFirst = (posts: Post[], now = Infinity) => posts.filter((p) => Date.parse(p.at) <= now).sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+/** Newest first. `upTo` leaves out updates from after a moment: only for a ?now= preview of an earlier moment. In normal
+ *  use it stays Infinity, because the clock that stamped an update (the bot's machine) and the clock reading it (a
+ *  phone, the build) can be a little apart, and a new update must not hide for those seconds. */
+export const newestFirst = (posts: Post[], upTo = Infinity) => posts.filter((p) => Date.parse(p.at) <= upTo).sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
 /** The home page's panel: the newest update if it is under 24 hours old, and the newest pinned one. Two at most. */
-export function forHome(posts: Post[], now: number): Post[] {
-  const list = newestFirst(posts, now);
+export function forHome(posts: Post[], now: number, upTo = Infinity): Post[] {
+  const list = newestFirst(posts, upTo);
   const fresh = list.find((p) => now - Date.parse(p.at) < 24 * HOUR);
   const pinned = list.find((p) => p.pinned && p !== fresh);
   return [fresh, pinned].filter((p): p is Post => Boolean(p));
 }
-/** Under 30 minutes old: its drop ripples once when it first appears. */
-export const isFresh = (p: Post, now: number) => now - Date.parse(p.at) < HOUR / 2 && now >= Date.parse(p.at);
+/** Under 30 minutes old (or stamped by a clock a little ahead): its drop ripples once when it first appears. */
+export const isFresh = (p: Post, now: number) => Math.abs(now - Date.parse(p.at)) < HOUR / 2;
 
 // ---------- drawing ----------
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

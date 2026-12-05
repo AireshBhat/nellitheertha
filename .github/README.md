@@ -61,7 +61,7 @@ Build, run `pnpm preview`, then run the checks you need. Most compare against th
 | `tests/header.mjs BASE` | On the home page the header floats transparent over the dark picture and turns solid once you scroll; it is clear again over the forest walk, whose words dissolve under it; elsewhere, and without the script, it is solid |
 | `tests/smooth.mjs BASE` | The forest walk on a phone with a slowed CPU: a slow scroll plays its frames in order and nothing holds up the screen |
 | `tests/copy.mjs BASE` | Copy account number puts the number on the clipboard and draws a check; where copying is refused, the number is shown |
-| `tests/updates.mjs SAMPLE [EMPTY]`, `tests/updates-tool.mjs` | The updates: on the home page's panel at several moments (today's newest, a pinned one, none before), the Brahmakalasha page, `/updates/`, Kannada, without JavaScript, and a new update reaching an open page; and the tool: what it writes, what it refuses, its two MCP servers. SAMPLE is a build made with `UPDATES_FILE=tests/fixtures/updates-sample.json` |
+| `tests/updates.mjs SAMPLE [EMPTY]`, `tests/updates-tool.mjs` | The updates: on the home page's panel at several moments (today's newest, a pinned one, none before), the Brahmakalasha page, `/updates/`, Kannada, without JavaScript, and a new update reaching an open page; and the tool: what it writes, what it refuses, its two MCP servers. SAMPLE is a build made with `UPDATES_FILE=tests/fixtures/updates-sample.json`, EMPTY one with `updates-empty.json` |
 | `tests/axe.mjs BASE [kn]`, `tests/upi.mjs BASE_OLD BASE`, `tests/public.sh` | Accessibility (every page on a phone, the home page also on a desktop), the UPI link, and no internal notes in this public repository |
 
 ## Sources and credits
