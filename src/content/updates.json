@@ -13,32 +13,6 @@
    "en": "A 35-second video of the 25 December programme, in Kannada and in English: the Brahmakalashabhisheka at 10:20 AM and the Nagabrahma Mandala Seve from 10:00 PM.",
    "kn": "ಡಿಸೆಂಬರ್ 25ರ ಕಾರ್ಯಕ್ರಮದ 35 ಸೆಕೆಂಡುಗಳ ವೀಡಿಯೊ, ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ: ಬೆಳಗ್ಗೆ 10:20ಕ್ಕೆ ಬ್ರಹ್ಮಕಲಶಾಭಿಷೇಕ ಮತ್ತು ರಾತ್ರಿ 10:00ರಿಂದ ನಾಗಬ್ರಹ್ಮ ಮಂಡಲ ಸೇವೆ.",
    "kn_from": "sarvam-105b, corrected by hand: from 10:00 PM is ರಾತ್ರಿ 10:00ರಿಂದ; ಡಿಸೆಂಬರ್ 25ರ joined"
-  },
-  {
-   "id": "20261205-1556",
-   "at": "2026-12-05T15:56:12+05:30",
-   "en": "Rehearsal: a test of video updates. It will be taken down.",
-   "kn": "ತಾಲೀಮು: ವೀಡಿಯೊ ಪ್ರಕಟಣೆಗಳ ಪರೀಕ್ಷೆ. ಇದನ್ನು ತೆಗೆದುಹಾಕಲಾಗುವುದು.",
-   "kn_from": "editor",
-   "media": {
-    "kind": "video",
-    "width": 360,
-    "height": 640,
-    "seconds": 3,
-    "poster": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612051556-fq9q-still-KXyBxXbvjGGRvYKd2hseUCM9wkcmzA.jpg",
-    "files": [
-     {
-      "main": {
-       "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612051556-fq9q-540-252F5e5kAFAfWv3pLLdkuDKNdRnpze.mp4",
-       "bytes": 137352
-      },
-      "light": {
-       "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612051556-fq9q-360-zYyaUD9pwfoeyEuezAU6AVs6xYpAVw.mp4",
-       "bytes": 115182
-      }
-     }
-    ]
-   }
   }
  ]
 }
