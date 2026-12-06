@@ -1,3 +1,30 @@
 {
- "posts": []
+ "posts": [
+  {
+   "id": "20261206-1447",
+   "at": "2026-12-06T14:47:12+05:30",
+   "en": "The Brahmakalasha invitation, in Kannada and English, made for 16 September: 100 days before the Brahmakalashabhisheka on 25 December.",
+   "kn": "ಡಿಸೆಂಬರ್ 25ರ ಬ್ರಹ್ಮಕಲಶಾಭಿಷೇಕಕ್ಕೆ 100 ದಿನಗಳ ಮೊದಲು, ಸೆಪ್ಟೆಂಬರ್ 16ಕ್ಕೆ ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ತಯಾರಿಸಲಾದ ಬ್ರಹ್ಮಕಲಶ ಆಮಂತ್ರಣ.",
+   "kn_from": "editor (adapted from the reviewed sarvam-translate:v1 text of 5 Dec)",
+   "media": {
+    "kind": "video",
+    "width": 540,
+    "height": 960,
+    "seconds": 27.1,
+    "poster": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612061446-4q77-still-qJKu9YbggWb98lGw46Ve4GowyCecgX.jpg",
+    "files": [
+     {
+      "main": {
+       "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612061446-4q77-540-0inlFTPI1WptHrpXxWM5DQF0Cd83Dq.mp4",
+       "bytes": 1637374
+      },
+      "light": {
+       "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612061446-4q77-360-1j0epSWNlQOQEETUrNJgPtlEVqgOKv.mp4",
+       "bytes": 712587
+      }
+     }
+    ]
+   }
+  }
+ ]
 }
