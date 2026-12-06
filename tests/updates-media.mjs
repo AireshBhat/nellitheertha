@@ -34,59 +34,66 @@ async function open(url, { lang, slow = false, js = true, broken = false } = {})
   if (js) await ready(p);
   return p;
 }
-const still = (p) => p.locator('.news .news-still:visible').first();
+const still = (p) => p.locator('.news-log .news-still:visible').first();
 // What the eye sees under the still (the "Play video, " before it is for screen readers only).
 const meta = (p) => still(p).locator('.news-meta').evaluate((m) => { const c = m.cloneNode(true); c.querySelectorAll('.vh').forEach((v) => v.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); });
 
-// The day: the newest update is the programme video; its still, play mark and "0:35 · 3 MB".
+// The home page only points to the updates: no video or photo there, nothing of them downloaded.
 let p = await open('?now=2026-12-25T08:20');
-check(await still(p).count() === 1, 'home: the video update shows one still (the English one)', await p.locator('.news .news-still').count());
-check((await meta(p)).trim() === '0:35 · 3 MB', 'home: the length and size under the still', await meta(p));
+check(await p.locator('[data-updates="home"] .news-media').count() === 0 && await p.locator('[data-updates="home"] .news-nudge:visible').count() === 1, 'home: a line pointing to the updates, no video', null);
+check(p.videos.length === 0, 'home: nothing of the video is downloaded', p.videos);
+await p.context().close();
+
+// The updates page: the newest update is the programme video; its still, play mark and "0:35 · 3 MB".
+p = await open('updates/?now=2026-12-25T08:20');
+const firstStills = await p.evaluate(() => [...document.querySelector('.news-log li').querySelectorAll('.news-still')].filter((a) => a.offsetParent).map((a) => a.className));
+check(firstStills.join() === 'news-still en-only', 'the newest update, the programme video, shows one still (the English one)', firstStills);
+check((await meta(p)).trim() === '0:35 · 3 MB', 'the length and size under the still', await meta(p));
 const name = await still(p).evaluate((a) => a.textContent.replace(/\s+/g, ' ').trim());
-check(name.startsWith('Play video,'), 'home: a screen reader hears "Play video, 0:35 · 3 MB"', name);
+check(name.startsWith('Play video,'), 'a screen reader hears "Play video, 0:35 · 3 MB"', name);
 check(p.videos.length === 0, 'nothing of the video is downloaded before the tap', p.videos);
 // The tap: it plays in place, the English main version.
 await still(p).click({ timeout: 120000 });
 await p.waitForTimeout(500);
-let got = await p.evaluate(() => ({ playing: !!document.querySelector('.news .news-media.playing'), src: document.querySelector('.news video')?.getAttribute('src')?.split('/').pop(), stillHidden: document.querySelector('.news .news-still.en-only')?.hidden }));
+let got = await p.evaluate(() => ({ playing: !!document.querySelector('.news-log .news-media.playing'), src: document.querySelector('.news-log video')?.getAttribute('src')?.split('/').pop(), stillHidden: document.querySelector('.news-log .news-still.en-only')?.hidden }));
 check(got.playing && got.src === 'dec25-en-540.mp4' && got.stillHidden, 'the tap plays the English 540p version in place of the still', got);
 // A redraw while playing (the three-minute check) leaves the video alone.
 await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
 await p.evaluate(() => window.dispatchEvent(new Event('focus')));
-check(await p.locator('.news video').count() === 1, 'the video keeps playing through a redraw', await p.locator('.news video').count());
+check(await p.locator('.news-log video').count() === 1, 'the video keeps playing through a redraw', await p.locator('.news-log video').count());
 // Close puts the still back.
-await p.locator('.news .news-close:visible').click({ timeout: 120000 });
-got = await p.evaluate(() => ({ video: !!document.querySelector('.news video'), still: !document.querySelector('.news .news-still.en-only')?.hidden }));
+await p.locator('.news-log .news-close:visible').click({ timeout: 120000 });
+got = await p.evaluate(() => ({ video: !!document.querySelector('.news-log video'), still: !document.querySelector('.news-log .news-still.en-only')?.hidden }));
 check(!got.video && got.still, 'Close puts the still back', got);
 // Changing language mid-video stops it.
 await still(p).click({ timeout: 120000 });
 await p.locator('[data-language-choice="kn"]').first().click({ timeout: 120000 });
-check(await p.locator('.news video').count() === 0, 'switching to ಕನ್ನಡ stops the video', await p.locator('.news video').count());
+check(await p.locator('.news-log video').count() === 0, 'switching to ಕನ್ನಡ stops the video', await p.locator('.news-log video').count());
 check(!p.errors.length, 'no script errors', p.errors);
 await p.context().close();
 
 // Kannada: the Kannada version plays.
-p = await open('?now=2026-12-25T08:20', { lang: 'kn' });
+p = await open('updates/?now=2026-12-25T08:20', { lang: 'kn' });
 await still(p).click({ timeout: 120000 });
 await p.waitForTimeout(300);
-got = await p.evaluate(() => document.querySelector('.news video')?.getAttribute('src')?.split('/').pop());
+got = await p.evaluate(() => document.querySelector('.news-log video')?.getAttribute('src')?.split('/').pop());
 check(got === 'dec25-kn-540.mp4', 'in ಕನ್ನಡ the Kannada version plays', got);
 await p.context().close();
 
 // Data saver: the light version, and its size is the one shown.
-p = await open('?now=2026-12-25T08:20', { slow: true });
+p = await open('updates/?now=2026-12-25T08:20', { slow: true });
 check((await meta(p)).trim() === '0:35 · 1.5 MB', 'data saver: the light version\'s size is shown', await meta(p));
 await still(p).click({ timeout: 120000 });
 await p.waitForTimeout(300);
-got = await p.evaluate(() => document.querySelector('.news video')?.getAttribute('src')?.split('/').pop());
+got = await p.evaluate(() => document.querySelector('.news-log video')?.getAttribute('src')?.split('/').pop());
 check(got === 'dec25-en-360.mp4', 'data saver: the light version plays', got);
 await p.context().close();
 
 // A file that won't load: a plain message and a link to the file.
-p = await open('?now=2026-12-25T08:20', { broken: true });
+p = await open('updates/?now=2026-12-25T08:20', { broken: true });
 await still(p).click({ timeout: 120000 });
-await p.waitForSelector('.news .news-failed', { timeout: 5000 }).catch(() => {});
-got = await p.evaluate(() => document.querySelector('.news .news-failed')?.innerText.trim());
+await p.waitForSelector('.news-log .news-failed', { timeout: 5000 }).catch(() => {});
+got = await p.evaluate(() => document.querySelector('.news-log .news-failed')?.innerText.trim());
 check(/^Couldn’t play\. Try again\./.test(got || ''), 'a video that won\'t load says so, with a link to the file', got);
 await p.context().close();
 

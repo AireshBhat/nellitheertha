@@ -1,9 +1,9 @@
 // Updates on an open page. The page is built with the updates as they were (src/lib/updates.ts draws them); this
-// script redraws them for the moment the page is read (the home page shows only today's), and checks /updates.json
+// script redraws them for the moment the page is read (the home page's line points only to today's), and checks /updates.json
 // every three minutes while the page is in view, so a phone left open at the temple shows a new update without a
 // reload. A new update's drop ripples once. ?now=2026-12-25T09:00 shows any moment, in Indian time.
 // An update's video plays where it is, when its still is tapped: never before, so no data is spent unasked.
-import { MEDIA_WORDS, both, forHome, homeHtml, isFresh, logHtml, newestFirst, pageHtml, type Post } from '../lib/updates';
+import { MEDIA_WORDS, both, forHome, isFresh, logHtml, newestFirst, nudgeHtml, pageHtml, type Post } from '../lib/updates';
 
 (() => {
   const boxes = [...document.querySelectorAll<HTMLElement>('[data-updates]')];
@@ -29,7 +29,7 @@ import { MEDIA_WORDS, both, forHome, homeHtml, isFresh, logHtml, newestFirst, pa
       const kind = box.dataset.updates;
       const upTo = fixed ?? Infinity; // only a ?now= preview leaves out later updates
       const chosen = kind === 'home' ? forHome(posts, t, upTo) : kind === 'recent' ? newestFirst(posts, upTo).slice(0, 3) : newestFirst(posts, upTo);
-      const draw = (f: (p: Post) => boolean) => (kind === 'home' ? homeHtml(chosen, t, f, slow) : kind === 'recent' ? logHtml(chosen, true, f, slow) : pageHtml(chosen, f, slow));
+      const draw = (f: (p: Post) => boolean) => (kind === 'home' ? nudgeHtml(chosen, t, f) : kind === 'recent' ? logHtml(chosen, true, f, slow) : pageHtml(chosen, f, slow));
       const plain = draw(() => false);
       if (plain !== list.dataset.drawn || chosen.some(fresh)) { list.innerHTML = draw(fresh); list.dataset.drawn = plain; }
       if (kind !== 'all') box.hidden = !chosen.length;

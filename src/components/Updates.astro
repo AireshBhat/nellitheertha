@@ -1,11 +1,11 @@
 ---
 // The editors' updates (src/content/updates.json), drawn by src/lib/updates.ts as they are when the site is built, and
 // redrawn in the browser by src/scripts/updates.ts for the moment the page is read.
-//   home:   the home page's panel: today's newest update and a pinned one
+//   home:   the home page's panel: one quiet line saying there is an update (today's newest, or a pinned one)
 //   recent: the Brahmakalasha page: the newest three
 //   all:    the updates page: every update, by day
 import Both from './Both.astro';
-import { WORDS, forHome, homeHtml, logHtml, newestFirst, pageHtml } from '../lib/updates';
+import { WORDS, forHome, logHtml, newestFirst, nudgeHtml, pageHtml } from '../lib/updates';
 import { loadUpdates } from '../lib/updates-data';
 interface Props { kind: 'home' | 'recent' | 'all' }
 const { kind } = Astro.props;
@@ -15,10 +15,7 @@ const home = forHome(posts, Date.now());
 const json = JSON.stringify({ posts }).replace(/<\//g, '<\\/');
 ---
 {kind === 'home' && (
-  <div class="news" data-updates="home" hidden={!home.length}>
-    <div data-updates-list set:html={homeHtml(home)} />
-    <a class="more" href="/updates/"><Both en={WORDS.all[0]} kn={WORDS.all[1]} /></a>
-  </div>
+  <div class="news" data-updates="home" hidden={!home.length}><div data-updates-list set:html={nudgeHtml(home)} /></div>
 )}
 {kind === 'recent' && (
   <section class="news-recent" data-updates="recent" aria-labelledby="updates" hidden={!list.length}>

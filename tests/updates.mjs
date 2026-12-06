@@ -21,11 +21,13 @@ async function page(url, { width = 390, js = true, lang } = {}) {
   if (js) await ready(p);
   return p;
 }
-// What a reader sees of the updates: each item's label and words, as shown (innerText leaves out the hidden language).
+// The home page's line: which update it points to, whether its drop ripples, and its words as shown (innerText leaves out
+// the hidden language and the arrow). The update itself is never shown on the home page.
 const home = (p) => p.evaluate(() => {
   const box = document.querySelector('[data-updates="home"]');
   if (!box || box.hidden || !box.offsetParent) return null;
-  return [...box.querySelectorAll('.news-item')].map((li) => ({ id: li.dataset.id, fresh: li.classList.contains('fresh'), label: li.querySelector('.news-label').innerText.trim(), text: li.querySelector('.news-text').innerText.trim() }));
+  const a = box.querySelector('.news-nudge');
+  return a && { id: a.dataset.id, fresh: a.classList.contains('fresh'), label: a.innerText.trim(), href: a.getAttribute('href'), lines: box.querySelectorAll('.news-nudge').length, media: box.querySelectorAll('.news-media').length };
 });
 const log = (p, sel) => p.evaluate((sel) => {
   const box = document.querySelector(sel);
@@ -34,28 +36,27 @@ const log = (p, sel) => p.evaluate((sel) => {
 }, sel);
 
 if (SAMPLE) {
-  // The day itself: the newest leads (under 30 minutes old, so it ripples), the pinned parking notice under it.
+  // The day itself: one line pointing to the newest update (under 30 minutes old, so its drop ripples), linking to them all.
   let p = await page(`${SAMPLE}?now=2026-12-25T10:05`);
   let got = await home(p);
-  check(got?.map((x) => x.id).join() === '20261225-0942,20261224-1830', '25 Dec 10:05: the newest update, then the pinned one', got);
-  check(got?.[0].fresh === true && got?.[1].fresh === false, '25 Dec 10:05: only the 23-minute-old update ripples', got);
-  check(got?.[0].label === 'UPDATE · 9:42 AM' && got?.[1].label === 'UPDATE · 24 DECEMBER, 6:30 PM', 'labels: today\'s time alone, another day\'s with its date', got?.map((x) => x.label));
-  // A delay is read before the time it changes: the updates come before now and next in the panel.
+  check(got?.id === '20261225-0942' && got.lines === 1 && got.media === 0 && got.href === '/updates/', '25 Dec 10:05: one line, pointing to the newest update, linking to /updates/', got);
+  check(got?.fresh === true, '25 Dec 10:05: its drop ripples (23 minutes old)', got);
+  check(got?.label === 'New update · 9:42 AM', 'the line reads "New update · 9:42 AM"', got?.label);
+  // A delay is noticed before the time it changes: the line comes before now and next in the panel.
   const before = await p.evaluate(() => !!(document.querySelector('.news').compareDocumentPosition(document.querySelector('.now-next')) & Node.DOCUMENT_POSITION_FOLLOWING));
-  check(before, 'the updates sit above now and next', before);
+  check(before, 'the line sits above now and next', before);
   check(!p.errors.length, 'no script errors', p.errors);
   await p.context().close();
 
   p = await page(`${SAMPLE}?now=2026-12-25T10:05`, { lang: 'kn' });
   got = await home(p);
-  check(got?.[0].label === 'ಪ್ರಕಟಣೆ · ಬೆಳಗ್ಗೆ 9:42' && got?.[1].label === 'ಪ್ರಕಟಣೆ · ಡಿಸೆಂಬರ್ 24, ಸಂಜೆ 6:30', 'Kannada labels', got?.map((x) => x.label));
-  check(got?.every((x) => !/[A-Za-z]{3,}/.test(x.label + x.text)), 'Kannada: no English left in the updates', got);
+  check(got?.label === 'ಹೊಸ ಪ್ರಕಟಣೆ · ಬೆಳಗ್ಗೆ 9:42', 'in Kannada: "ಹೊಸ ಪ್ರಕಟಣೆ · ಬೆಳಗ್ಗೆ 9:42"', got?.label);
   await p.context().close();
 
-  // Next day: the delay is over a day old and leaves the home page; the pinned notice stays.
+  // Next day: the delay is over a day old; the line points to the pinned notice, with its date, no longer "new".
   p = await page(`${SAMPLE}?now=2026-12-26T12:00`);
   got = await home(p);
-  check(got?.map((x) => x.id).join() === '20261224-1830', '26 Dec noon: only the pinned notice', got);
+  check(got?.id === '20261224-1830' && got.label === 'Update · 24 December, 6:30 PM' && !got.fresh, '26 Dec noon: the pinned notice, "Update · 24 December, 6:30 PM"', got);
   await p.context().close();
 
   // Before any update: nothing; and a ?now= before an update never shows it.
@@ -64,7 +65,7 @@ if (SAMPLE) {
   await p.context().close();
   p = await page(`${SAMPLE}?now=2026-12-25T07:00`);
   got = await home(p);
-  check(got?.map((x) => x.id).join() === '20261224-1830', '25 Dec 7:00: the 7:15 and 9:42 updates are not shown yet', got);
+  check(got?.id === '20261224-1830' && got.label === 'New update · 24 December, 6:30 PM', '25 Dec 7:00: the 7:15 and 9:42 updates are not out yet', got);
   await p.context().close();
 
   // The Brahmakalasha page: the newest three, newest first.
@@ -97,7 +98,7 @@ if (SAMPLE) {
     await q.goto(SAMPLE, { waitUntil: 'networkidle' });
     await ready(q);
     got = await home(q);
-    check(got?.[0]?.id === '20261225-0942' && got?.[0]?.fresh, 'an update stamped 20 seconds ahead of the phone\'s clock still shows, and ripples', got);
+    check(got?.id === '20261225-0942' && got?.fresh, 'an update stamped 20 seconds ahead of the phone\'s clock still shows, and ripples', got);
     await ctx.close();
   }
 
@@ -115,7 +116,7 @@ if (SAMPLE) {
   await p.clock.runFor(3 * 60000 + 1000);
   await p.waitForTimeout(300);
   got = await home(p);
-  check(got?.[0]?.id === '20261225-1008' && got?.[0]?.fresh, 'an open page shows a new update within three minutes, rippling', got);
+  check(got?.id === '20261225-1008' && got?.fresh && got.label === 'New update · 10:08 AM', 'an open page\'s line moves to a new update within three minutes, rippling', got);
   await ctx.close();
 }
 

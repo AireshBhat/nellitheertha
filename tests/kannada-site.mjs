@@ -9,7 +9,7 @@ let bad = 0;
 const check = (ok, msg) => { if (!ok) bad++; console.log(`${ok ? 'OK  ' : 'FAIL'} ${msg}`); };
 
 // What may stay in Latin letters on a Kannada page: addresses, numbers, codes and company names.
-const KEEP = /^(?:PDF|UPI|IFSC|AI|AM|PM|[A-Z]{2,5}\d+|\S+@\S+|\S+\.(?:com|org|in)\S*|https?:\S+|Fortious|Infra|Symetrics|Development|Pvt\.?|Ltd\.?|Shaivam\.org|nellitheertha\.com|©)$/;
+const KEEP = /^(?:PDF|UPI|IFSC|AI|AM|PM|MB|KB|GB|[A-Z]{2,5}\d+|\S+@\S+|\S+\.(?:com|org|in)\S*|https?:\S+|Fortious|Infra|Symetrics|Development|Pvt\.?|Ltd\.?|Shaivam\.org|nellitheertha\.com|©)$/;
 
 const visibleText = () => {
   const out = [];

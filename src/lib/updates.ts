@@ -154,7 +154,8 @@ export function textHtml(s: string): string {
 export const both = (en: string, kn: string) => `<span class="en-only">${en}</span><span class="kn-only" lang="kn">${kn}</span>`;
 
 export const WORDS = {
-  update: ['UPDATE', 'ಪ್ರಕಟಣೆ'],
+  update: ['Update', 'ಪ್ರಕಟಣೆ'],
+  new: ['New update', 'ಹೊಸ ಪ್ರಕಟಣೆ'],
   updates: ['Updates', 'ಪ್ರಕಟಣೆಗಳು'],
   all: ['All updates', 'ಎಲ್ಲಾ ಪ್ರಕಟಣೆಗಳು'],
   none: ['No updates yet.', 'ಇನ್ನೂ ಯಾವುದೇ ಪ್ರಕಟಣೆಗಳಿಲ್ಲ.'],
@@ -191,19 +192,18 @@ export function mediaHtml(m: Media | undefined, slow = false): string {
 
 const DROP = '<svg viewBox="0 0 18 24" aria-hidden="true"><path d="M9 1C9 1 2 11 2 16a7 7 0 0 0 14 0C16 11 9 1 9 1Z"/></svg>';
 
-/** The home page's panel: a label with the water-drop mark and the time, then the words. The date is added when the
- *  update is not from today (a pinned one, or no `now` at build time). */
-export function homeHtml(posts: Post[], now?: number, fresh: (p: Post) => boolean = () => false, slow = false): string {
+/** The home page's panel: one quiet line, the water drop and "New update · 2:48 PM", linking to the updates page.
+ *  It only says there is an update; the update itself is on /updates/. The date is added when it is not from today. */
+export function nudgeHtml(posts: Post[], now?: number, fresh: (p: Post) => boolean = () => false): string {
+  const p = posts[0];
+  if (!p) return '';
   const today = now === undefined ? null : dayOf(new Date(now).toISOString());
-  const items = posts.map((p) => {
-    const sameDay = dayOf(p.at) === today;
-    const en = `${WORDS.update[0]} · ${sameDay ? '' : `${dateEn(p.at).split(' ').slice(1).join(' ')}, `}${timeEn(p.at)}`;
-    const kn = `${WORDS.update[1]} · ${sameDay ? '' : `${dateKn(p.at).split(',')[0]}, `}${timeKn(p.at)}`;
-    return `<li class="news-item${fresh(p) ? ' fresh' : ''}" data-id="${esc(p.id)}">`
-      + `<p class="news-label"><span class="news-drop">${DROP}</span><time datetime="${esc(p.at)}">${both(esc(en), esc(kn))}</time></p>`
-      + `<p class="news-text">${both(textHtml(p.en), textHtml(p.kn))}</p>${mediaHtml(p.media, slow)}</li>`;
-  }).join('');
-  return `<ul class="news-list">${items}</ul>`;
+  const sameDay = dayOf(p.at) === today, recent = now !== undefined && now - Date.parse(p.at) < 24 * HOUR;
+  const [word, wordKn] = recent ? WORDS.new : WORDS.update;
+  const en = `${word} · ${sameDay ? '' : `${dateEn(p.at).split(' ').slice(1).join(' ')}, `}${timeEn(p.at)}`;
+  const kn = `${wordKn} · ${sameDay ? '' : `${dateKn(p.at).split(',')[0]}, `}${timeKn(p.at)}`;
+  return `<a class="more news-nudge${fresh(p) ? ' fresh' : ''}" href="/updates/" data-id="${esc(p.id)}"><span class="news-drop">${DROP}</span>`
+    + `<time datetime="${esc(p.at)}">${both(esc(en), esc(kn))}</time></a>`;
 }
 
 /** A list of updates set like the programme: the time in the left column (and the day under it, when `dates`). */
