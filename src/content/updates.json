@@ -25,6 +25,44 @@
      }
     ]
    }
+  },
+  {
+   "id": "20261206-1448",
+   "at": "2026-12-06T14:48:09+05:30",
+   "en": "The programme for 25 December: the Brahmakalashabhisheka at 10:20 AM, in Kumbha Lagna, and the Nagabrahma Mandala Seve from 10:00 PM.",
+   "kn": "ಡಿಸೆಂಬರ್ 25ರ ಕಾರ್ಯಕ್ರಮಗಳು: ಬೆಳಗ್ಗೆ 10:20ಕ್ಕೆ ಕುಂಭ ಲಗ್ನದಲ್ಲಿ ಬ್ರಹ್ಮಕಲಶಾಭಿಷೇಕ, ರಾತ್ರಿ 10:00ರಿಂದ ನಾಗಬ್ರಹ್ಮ ಮಂಡಲ ಸೇವೆ.",
+   "kn_from": "editor",
+   "media": {
+    "kind": "video",
+    "width": 540,
+    "height": 960,
+    "seconds": 35.1,
+    "poster": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612061447-b2t5-still-xrVHsh4RrOQHZKPj3knTw1LeaZYmuL.jpg",
+    "files": [
+     {
+      "lang": "en",
+      "main": {
+       "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612061447-b2t5-540-en-5ZmmmGkqPAmv6wHIJFj5tU9OTPyjrB.mp4",
+       "bytes": 3252769
+      },
+      "light": {
+       "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612061447-b2t5-360-en-0TGYiqkuolpWYJ7RPIA21BP0yVfEj8.mp4",
+       "bytes": 1403054
+      }
+     },
+     {
+      "lang": "kn",
+      "main": {
+       "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612061447-b2t5-540-kn-CrzYdtJfUyq89xh6mmQuhKn3p7J9Vk.mp4",
+       "bytes": 3249485
+      },
+      "light": {
+       "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612061447-b2t5-360-kn-uyStcSJo6HW70M8xNh27pqrO42Sz5L.mp4",
+       "bytes": 1382679
+      }
+     }
+    ]
+   }
   }
  ]
 }
