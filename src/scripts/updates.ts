@@ -3,7 +3,7 @@
 // every three minutes while the page is in view, so a phone left open at the temple shows a new update without a
 // reload. A new update's drop ripples once. ?now=2026-12-25T09:00 shows any moment, in Indian time.
 // An update's video plays where it is, when its still is tapped: never before, so no data is spent unasked.
-import { MEDIA_WORDS, both, forHome, isFresh, logHtml, newestFirst, nudgeHtml, pageHtml, type Post } from '../lib/updates';
+import { MEDIA_WORDS, both, forFestival, forHome, isFresh, newestFirst, nudgeHtml, pageHtml, type Post } from '../lib/updates';
 
 (() => {
   const boxes = [...document.querySelectorAll<HTMLElement>('[data-updates]')];
@@ -28,8 +28,8 @@ import { MEDIA_WORDS, both, forHome, isFresh, logHtml, newestFirst, nudgeHtml, p
       if (!list || list.querySelector('.news-media.playing')) continue; // never redraw over a video someone is watching
       const kind = box.dataset.updates;
       const upTo = fixed ?? Infinity; // only a ?now= preview leaves out later updates
-      const chosen = kind === 'home' ? forHome(posts, t, upTo) : kind === 'recent' ? newestFirst(posts, upTo).slice(0, 3) : newestFirst(posts, upTo);
-      const draw = (f: (p: Post) => boolean) => (kind === 'home' ? nudgeHtml(chosen, t, f) : kind === 'recent' ? logHtml(chosen, true, f, slow) : pageHtml(chosen, f, slow));
+      const chosen = kind === 'home' ? forHome(posts, t, upTo) : kind === 'recent' ? forFestival(posts, t, upTo) : newestFirst(posts, upTo);
+      const draw = (f: (p: Post) => boolean) => (kind === 'all' ? pageHtml(chosen, f, slow) : nudgeHtml(chosen, t, f));
       const plain = draw(() => false);
       if (plain !== list.dataset.drawn || chosen.some(fresh)) { list.innerHTML = draw(fresh); list.dataset.drawn = plain; }
       if (kind !== 'all') box.hidden = !chosen.length;
