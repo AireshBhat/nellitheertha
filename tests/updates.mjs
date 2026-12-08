@@ -23,12 +23,12 @@ async function page(url, { width = 390, js = true, lang } = {}) {
 }
 // The home page's line: which update it points to, whether its drop ripples, and its words as shown (innerText leaves out
 // the hidden language and the arrow). The update itself is never shown on the home page.
-const home = (p) => p.evaluate(() => {
-  const box = document.querySelector('[data-updates="home"]');
+const home = (p, kind = 'home') => p.evaluate((kind) => {
+  const box = document.querySelector(`[data-updates="${kind}"]`);
   if (!box || box.hidden || !box.offsetParent) return null;
   const a = box.querySelector('.news-nudge');
   return a && { id: a.dataset.id, fresh: a.classList.contains('fresh'), label: a.innerText.trim(), href: a.getAttribute('href'), lines: box.querySelectorAll('.news-nudge').length, media: box.querySelectorAll('.news-media').length };
-});
+}, kind);
 const log = (p, sel) => p.evaluate((sel) => {
   const box = document.querySelector(sel);
   if (!box || box.hidden) return null;
@@ -68,10 +68,17 @@ if (SAMPLE) {
   check(got?.id === '20261224-1830' && got.label === 'New update · 24 December, 6:30 PM', '25 Dec 7:00: the 7:15 and 9:42 updates are not out yet', got);
   await p.context().close();
 
-  // The Brahmakalasha page: the newest three, newest first.
+  // The Brahmakalasha page: the same one line as the home page, no updates themselves, above the programme.
   p = await page(`${SAMPLE}brahmakalasha/?now=2026-12-25T10:05`);
-  got = await log(p, '[data-updates="recent"]');
-  check(got?.join() === '20261225-0942,20261225-0715,20261224-1830', 'Brahmakalasha page: the newest three', got);
+  got = await home(p, 'recent');
+  check(got?.id === '20261225-0942' && got.label === 'New update · 9:42 AM' && got.href === '/updates/' && got.lines === 1 && got.media === 0, 'Brahmakalasha page: one line to the updates, none shown', got);
+  const above = await p.evaluate(() => Boolean(document.querySelector('[data-updates="recent"]').compareDocumentPosition(document.getElementById('programme')) & Node.DOCUMENT_POSITION_FOLLOWING));
+  check(above, 'Brahmakalasha page: the line sits above the programme', above);
+  await p.context().close();
+  // Days later, with nothing new or pinned that day, the line still leads to the updates.
+  p = await page(`${SAMPLE}brahmakalasha/?now=2026-12-29T10:00`);
+  got = await home(p, 'recent');
+  check(got?.id === '20261224-1830' && got.label === 'Update · 24 December, 6:30 PM', '29 Dec: the Brahmakalasha line still leads to the updates (the pinned notice), not "new"', got);
   await p.context().close();
 
   // The updates page: by day, newest first; the link in an update is a link.
@@ -125,7 +132,7 @@ if (EMPTY) {
   check((await home(p)) === null, 'no updates: no block on the home page', await home(p));
   await p.context().close();
   p = await page(`${EMPTY}brahmakalasha/`);
-  check((await log(p, '[data-updates="recent"]')) === null, 'no updates: no section on the Brahmakalasha page', null);
+  check((await home(p, 'recent')) === null, 'no updates: no line on the Brahmakalasha page', null);
   await p.context().close();
   p = await page(`${EMPTY}updates/`, { lang: 'kn' });
   const none = await p.evaluate(() => document.querySelector('.news-none')?.innerText.trim());

@@ -135,6 +135,11 @@ export function forHome(posts: Post[], now: number, upTo = Infinity): Post[] {
   const pinned = list.find((p) => p.pinned && p !== fresh);
   return [fresh, pinned].filter((p): p is Post => Boolean(p));
 }
+/** The Brahmakalasha page's line: the home page's choice, or else the newest update, so the way to them is always there. */
+export function forFestival(posts: Post[], now: number, upTo = Infinity): Post[] {
+  const home = forHome(posts, now, upTo);
+  return home.length ? home : newestFirst(posts, upTo).slice(0, 1);
+}
 /** Under 30 minutes old (or stamped by a clock a little ahead): its drop ripples once when it first appears. */
 export const isFresh = (p: Post, now: number) => Math.abs(now - Date.parse(p.at)) < HOUR / 2;
 
