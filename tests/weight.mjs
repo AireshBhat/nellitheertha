@@ -8,7 +8,9 @@ const MB = 1024 * 1024;
 // Home: the live site's own weight, plus the Brahmakalasha deity picture (2026-11-13), kept near-lossless so the Linga and
 // the idol stay within 2 levels of the approved file; it weighs 0.55 MB more than the forest picture it replaced.
 // Home, 2026-11-14: plus the Kannada beside the English text (the page's own HTML went from 12 to 18 KB); pictures unchanged.
-const LIMITS = { '': [1.5, 9.55], 'gallery/': [2.8, 2.8], 'brahmakalasha/': [0.25, 0.25], 'temple/': [0.8, 0.8] };
+// Gallery and temple, 2026-12-08: plus the real 2024 photographs from the temple's WordPress site (six on the gallery,
+// 0.48 MB; Nagappa Kere on the temple page, 0.13 MB), 800 px as the temple published them.
+const LIMITS = { '': [1.5, 9.55], 'gallery/': [2.8, 3.3], 'brahmakalasha/': [0.25, 0.25], 'temple/': [0.8, 0.9] };
 const b = await launch();
 let over = 0;
 for (const [path, [first, full]] of Object.entries(LIMITS)) {

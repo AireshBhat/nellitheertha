@@ -484,6 +484,10 @@ footer a{display:inline-flex;min-height:48px;align-items:center;text-underline-o
 .plate img{width:100%;height:auto}
 .plate.tall img{width:auto;max-width:100%;max-height:78svh}
 .plate figcaption,.gallery figcaption,.old-gallery figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:28px 0 40px;max-width:none!important}
+.pair figure{margin:0}
+.pair img{width:100%;height:auto}
+.pair figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink-2)}
 .note{font-size:16px;color:var(--ink-2)}
 .archive-note{padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .contents{list-style:none;margin:0;padding:0}
