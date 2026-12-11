@@ -641,3 +641,66 @@ body[data-language="kn"] .en-only{display:none!important}
 /* The home page's script never ran (layout's inline script): show every word that would have faded in. */
 .reveal-all .hero-copy>*,.reveal-all .scroll-cue,.reveal-all [data-reveal]>*,.reveal-all .ganga h2,.reveal-all .ganga-line,.reveal-all .ganga-story,.reveal-all .withheld,.reveal-all [data-spread] .kola-photo{opacity:1!important;filter:none!important;transform:none!important}
 .reveal-all .canopy{opacity:.92!important;translate:0 0!important}
+
+/* ---------- The timeline (/timeline/) ----------
+   One laterite line, newest at the top. The year is set large beside the first event of each year; an event is a
+   <details> that opens in place (lamp-gold marker when open). The first video of an event spans the evidence grid. */
+.tl{--yr:clamp(58px,15vw,168px);max-width:none!important}
+.prose .tl-jump{max-width:none}
+.tl-jump{position:sticky;top:var(--head);z-index:5;display:flex;gap:4px 22px;overflow-x:auto;margin:0 calc(-1 * var(--gutter)) 8px;padding:6px var(--gutter);background:var(--camphor);border-bottom:1px solid oklch(74% .016 240 / .45);scrollbar-width:none;font:600 15px/1.2 var(--sans)}
+.tl-jump::-webkit-scrollbar{display:none}
+.tl-jump a{flex:none;display:flex;align-items:center;min-height:44px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.tl-jump a:hover,.tl-jump a:focus-visible{color:var(--laterite)}
+.tl-age{scroll-margin-top:calc(var(--head) + 60px)}
+.tl-age>h2{margin-bottom:6px}
+.tl-about{margin:0 0 22px!important;color:var(--ink-2)}
+.tl-list{position:relative;list-style:none;margin:0;padding:0}
+.tl-list::before{content:"";position:absolute;left:var(--yr);top:0;bottom:0;width:1px;background:oklch(40.4% .101 37.9 / .55)}
+.prose .tl-list>li{margin:0}
+.tl-event{display:grid;grid-template-columns:var(--yr) minmax(0,1fr);scroll-margin-top:calc(var(--head) + 60px)}
+.tl-year{padding:15px 14px 0 0;text-align:right;font:300 clamp(24px,5.4vw,60px)/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink)}
+.tl-d{position:relative;padding-left:clamp(20px,3vw,32px);border-top:1px solid oklch(74% .016 240 / .35)}
+.tl-d::before{content:"";position:absolute;left:-5px;top:23px;width:9px;height:9px;border-radius:50%;background:var(--camphor);border:1.5px solid var(--laterite);transition:background-color .3s var(--ease-out),border-color .3s var(--ease-out),transform .3s var(--ease-out)}
+.tl-d[open]::before{background:var(--lamp);border-color:var(--lamp);transform:scale(1.35)}
+.coming .tl-d::before{border-style:dashed}
+.tl-d summary{display:grid;grid-template-columns:minmax(0,1fr) 28px;column-gap:12px;row-gap:3px;align-items:start;min-height:44px;padding:16px 0 18px;cursor:pointer;list-style:none}
+.tl-d summary::-webkit-details-marker{display:none}
+.tl-d summary>*{grid-column:1}
+.tl-d summary::after{content:"";grid-column:2;grid-row:1 / span 4;align-self:center;justify-self:center;width:10px;height:10px;border-right:1.5px solid var(--ink-2);border-bottom:1.5px solid var(--ink-2);transform:translateY(-3px) rotate(45deg);transition:transform .35s var(--ease-out)}
+.tl-d[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.tl-d summary:focus-visible{outline:2px solid var(--laterite);outline-offset:4px}
+.tl-when{font:600 15px/1.4 var(--sans);color:var(--laterite)}
+.tl-coming{justify-self:start;padding:1px 9px;border:1px solid var(--laterite);border-radius:999px;font:600 13px/1.5 var(--sans);color:var(--laterite)}
+.tl-title{font:400 clamp(21px,2.6vw,28px)/1.25 var(--serif);color:var(--ink)}
+.tl-d summary:hover .tl-title{color:var(--laterite)}
+.tl-proof{font-size:15px;color:var(--ink-2)}
+.tl-body{padding:0 0 32px}
+@media (prefers-reduced-motion:no-preference){.tl-d[open] .tl-body{animation:tl-in .5s var(--ease-out) both}}
+@keyframes tl-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.prose .tl-text{max-width:62ch;margin:0 0 4px}
+.tl-evidence{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px 14px;align-items:start;margin:20px 0 22px}
+.tl-clip:first-child{grid-column:1 / -1;max-width:760px}
+.tl-clip .news-media{margin:0}
+.tl-photo{margin:0}
+.tl-photo img{width:100%;height:auto;aspect-ratio:4 / 3;object-fit:cover;background:var(--camphor-2)}
+.tl-cap,.tl-photo figcaption{margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.prose .tl-links{list-style:none;margin:0 0 18px;padding:0}
+.prose .tl-links li{margin:0}
+.tl-links a{display:inline-flex;align-items:center;min-height:44px}
+.prose .tl-share{margin:0 0 10px}
+.tl-share button{min-height:44px;padding:9px 18px;border:1px solid var(--laterite);border-radius:999px;background:transparent;color:var(--laterite);font:600 15px/1.2 var(--sans);cursor:pointer;transition:background-color .25s var(--ease-out),color .25s var(--ease-out)}
+.tl-share button:hover,.tl-share button:focus-visible{background:var(--laterite);color:var(--camphor)}
+.tl-shared{margin-left:12px;font-size:15px;color:var(--ink-2)}
+.prose .tl-source{margin:0 0 18px;font-size:15px;color:var(--ink-2)}
+.tl-label{font-weight:600;color:var(--ink)}
+.tl-step{display:flex;justify-content:space-between;gap:16px;padding-top:14px;border-top:1px solid oklch(74% .016 240 / .35)}
+.tl-step a{display:block;max-width:46%;color:var(--ink-2);text-decoration:none;font-size:15px;line-height:1.35}
+.tl-step a:last-child{text-align:right}
+.tl-step a:hover .tl-t,.tl-step a:focus-visible .tl-t{color:var(--laterite)}
+.tl-dir{display:block;margin-bottom:2px;font-weight:600;color:var(--laterite)}
+.tl-gap{position:relative;padding:22px 0 22px calc(var(--yr) + clamp(20px,3vw,32px));font-size:15px;color:var(--ink-2);border-top:1px solid oklch(74% .016 240 / .35)}
+.tl-gap::before{content:"";position:absolute;left:var(--yr);top:0;bottom:0;width:1px;background:repeating-linear-gradient(var(--camphor) 0 5px,transparent 5px 10px)}
+@media (max-width:560px){.tl-year{padding-top:18px;padding-right:10px}.tl-step a{max-width:48%}}
+.tl-clip .news-still{width:min(100%,calc(62svh * var(--r,1.7778)))}
+.tl-clip:first-child .news-play{width:64px;height:64px;margin:-32px 0 0 -32px}
+.tl-clip .news-meta{font-size:14px}

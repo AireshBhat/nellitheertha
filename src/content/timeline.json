@@ -1,0 +1,381 @@
+{
+ "events": [
+  {
+   "id": "2026-12-brahmakalasha",
+   "age": "living",
+   "year": "2026",
+   "when": "20 to 30 December 2026",
+   "coming": true,
+   "title": "Brahmakalasha of the renovated temple",
+   "text": "Eleven days of rituals to consecrate the temple after its renovation.",
+   "evidence": [
+    {
+     "kind": "link",
+     "href": "/brahmakalasha/#programme",
+     "label": "The programme, day by day"
+    },
+    {
+     "kind": "link",
+     "href": "/updates/",
+     "label": "Updates and videos from the temple"
+    }
+   ],
+   "source": "The Brahmakalasha invitation (patrike), 2026"
+  },
+  {
+   "id": "2026-10-17-cave-opens",
+   "age": "living",
+   "year": "2026",
+   "when": "17 October 2026",
+   "title": "The cave opens for the season",
+   "text": "On Tula Sankramana the cave opened for Theertha Snana, from 7:30 AM to 1:00 PM each day, until Mesha Sankramana on 14 April 2027.",
+   "evidence": [
+    {
+     "kind": "link",
+     "href": "/cave/#dates-and-hours",
+     "label": "Dates and hours for the cave"
+    }
+   ],
+   "source": "The temple’s notice for 2026, on its earlier website"
+  },
+  {
+   "id": "2024-10-27-pejavar-swamiji",
+   "age": "living",
+   "year": "2024",
+   "when": "27 October 2024",
+   "title": "Pejavar Swamiji bathes in the cave",
+   "text": "Sri Vishwaprasanna Theertha Swamiji of Pejavar Math visited Nellitheertha and bathed in the lake inside the cave. Sri Prasanna Bhat welcomed and honoured him on behalf of the temple’s management committee.",
+   "evidence": [
+    {
+     "kind": "video",
+     "caption": "Bathing in the kere, then into the cave",
+     "media": {
+      "kind": "video",
+      "width": 848,
+      "height": 476,
+      "seconds": 147.3,
+      "poster": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612120002-wur8-still-UGYT4HbZmXgwToffBuSFM1wqVEwuZf.jpg",
+      "files": [
+       {
+        "main": {
+         "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612120002-wur8-540-iGPSQhVNysB8Wq2eSvxfrtmsrS4WlG.mp4",
+         "bytes": 17481987
+        },
+        "light": {
+         "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612120002-wur8-360-arweHCmIJKlu5JXBkLM4yhWFPKBhRu.mp4",
+         "bytes": 9141099
+        }
+       }
+      ]
+     }
+    },
+    {
+     "kind": "video",
+     "caption": "Prayer at the shrine",
+     "media": {
+      "kind": "video",
+      "width": 848,
+      "height": 478,
+      "seconds": 46.5,
+      "poster": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612120002-74mv-still-Dkd1paFMNcx8McpWn7CFWiQ7z8mQgY.jpg",
+      "files": [
+       {
+        "main": {
+         "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612120002-74mv-540-4GTOWxoaCwrT4cat4CWVtVzKE8i1zN.mp4",
+         "bytes": 8699420
+        },
+        "light": {
+         "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612120002-74mv-360-EmwhCV1Lcrbmn92vsxFMNZCDc8WaDR.mp4",
+         "bytes": 3267727
+        }
+       }
+      ]
+     }
+    },
+    {
+     "kind": "video",
+     "caption": "Devotees offer fruit and seek blessings",
+     "media": {
+      "kind": "video",
+      "width": 848,
+      "height": 478,
+      "seconds": 58.5,
+      "poster": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612120002-viqh-still-ZWTyGKuFqaeCSwbHiebbithNHcQRX0.jpg",
+      "files": [
+       {
+        "main": {
+         "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612120002-viqh-540-Y3oPl304WzrcwoSziG4udbzXSWTMuX.mp4",
+         "bytes": 7980184
+        },
+        "light": {
+         "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612120002-viqh-360-Hqq480NFd3Kazwsf1I1Xa36BWnvVZW.mp4",
+         "bytes": 3648079
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "source": "The temple’s notice of 27 October 2024, on its earlier website"
+  },
+  {
+   "id": "2024-10-17-guha-pravesha",
+   "age": "living",
+   "year": "2024",
+   "when": "17 October 2024",
+   "title": "Guha Pravesha: the cave opens",
+   "text": "The season’s Theertha Snana began with rituals led by Baggamajalu Brahmasri Subramanya Tantri. Sri Vidyendra Theertha Swamiji of Sri Chitrapur Math, Kulai, lit the lamp.",
+   "evidence": [
+    {
+     "kind": "video",
+     "caption": "Lighting the lamp",
+     "media": {
+      "kind": "video",
+      "width": 960,
+      "height": 540,
+      "seconds": 21.9,
+      "poster": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612120001-o305-still-KqP20k8WdSYk2BldomSjTZ7pHVRX70.jpg",
+      "files": [
+       {
+        "main": {
+         "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612120001-o305-540-YApzt9NnggrdJGpvMaQt0MsT2rDrP1.mp4",
+         "bytes": 2734770
+        },
+        "light": {
+         "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612120001-o305-360-QrYC36KAS554o6w57t5mnN4DeK28Fd.mp4",
+         "bytes": 1166384
+        }
+       }
+      ]
+     }
+    },
+    {
+     "kind": "video",
+     "caption": "Aarati inside the cave",
+     "media": {
+      "kind": "video",
+      "width": 540,
+      "height": 960,
+      "seconds": 11.1,
+      "poster": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612120001-6yli-still-hH4iGWklnCwnDnkrCga1hpGMMqy8ld.jpg",
+      "files": [
+       {
+        "main": {
+         "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612120001-6yli-540-zEYCmv0Rcm6WcUrdujNvYYGrBqeamn.mp4",
+         "bytes": 2012060
+        },
+        "light": {
+         "url": "https://h2vimylwvphog08l.public.blob.vercel-storage.com/updates/202612120001-6yli-360-LOBwiZNDIuj8g4TjPXSK2qLSjZBDNy.mp4",
+         "bytes": 823328
+        }
+       }
+      ]
+     }
+    },
+    {
+     "kind": "photo",
+     "src": "/assets/img/site/guha-pravesha-2024-deepa.webp",
+     "alt": "Swamijis and elders together lighting a tall brass lamp garlanded with marigolds",
+     "caption": "The lamp",
+     "width": 800,
+     "height": 500
+    },
+    {
+     "kind": "photo",
+     "src": "/assets/img/site/guha-pravesha-2024-kere.webp",
+     "alt": "A swamiji in saffron walking beside Nagappa Kere, priests and devotees on the laterite steps around the green water",
+     "caption": "At Nagappa Kere",
+     "width": 800,
+     "height": 500
+    },
+    {
+     "kind": "photo",
+     "src": "/assets/img/site/guha-pravesha-2024-snana.webp",
+     "alt": "Devotees in white and saffron dhotis on the laterite steps of Nagappa Kere, one standing in the water",
+     "caption": "Bathing before the cave",
+     "width": 800,
+     "height": 500
+    },
+    {
+     "kind": "photo",
+     "src": "/assets/img/site/guha-pravesha-2024-pooja.webp",
+     "alt": "Priests holding flaming torches at a pooja under the low rock roof inside the cave",
+     "caption": "Pooja inside the cave",
+     "width": 800,
+     "height": 500
+    },
+    {
+     "kind": "photo",
+     "src": "/assets/img/site/guha-pravesha-2024-cave.webp",
+     "alt": "Swamijis, priests and elders standing together under the rock roof of the cave, strung with marigolds",
+     "caption": "Inside the cave",
+     "width": 800,
+     "height": 500
+    }
+   ],
+   "source": "The temple’s press release and notice of October 2024"
+  },
+  {
+   "id": "2024-10-16-press-meet",
+   "age": "living",
+   "year": "2024",
+   "when": "16 October 2024",
+   "title": "Announced at the Mangaluru Press Club",
+   "text": "The temple announced the season’s Guha Pravesha and Theertha Snana, and asked devotees to support the renovation.",
+   "evidence": [
+    {
+     "kind": "photo",
+     "src": "/assets/img/site/press-meet-2024.webp",
+     "alt": "The temple’s representatives seated at a long table on the stage of the Mangaluru Press Club",
+     "caption": "At the Press Club",
+     "width": 850,
+     "height": 450
+    }
+   ],
+   "source": "The temple’s press release, 16 October 2024"
+  },
+  {
+   "id": "2024-06-appeal",
+   "age": "living",
+   "year": "2024",
+   "when": "June 2024",
+   "title": "The renovation appeal",
+   "text": "The renovation committee printed its appeal to devotees, with the estimates for the works.",
+   "evidence": [
+    {
+     "kind": "link",
+     "href": "/appeal/",
+     "label": "The appeal, the estimates and the committees"
+    },
+    {
+     "kind": "link",
+     "href": "/assets/docs/appeal-2024-english.pdf",
+     "label": "The appeal as printed (PDF, 2 pages)"
+    }
+   ],
+   "source": "The appeal, as printed"
+  },
+  {
+   "id": "2024-02-21-approval",
+   "age": "living",
+   "year": "2024",
+   "when": "21 February 2024",
+   "title": "The government approves the renovation",
+   "text": "The Hindu Religious Institutions and Charitable Endowments Department, Government of Karnataka, approved the plans and estimates for the renovation, about ₹2.25 crore.",
+   "evidence": [
+    {
+     "kind": "link",
+     "href": "/appeal/",
+     "label": "The renovation appeal"
+    }
+   ],
+   "source": "The renovation appeal, citing order DVS:MSC 229/2023/292129/F3"
+  },
+  {
+   "id": "2023-from-the-temple",
+   "age": "living",
+   "year": "2023",
+   "when": "January and December 2023",
+   "title": "Alankara, pooja and Bhoota Kola",
+   "text": "Photographs from the temple’s festivals in January and December 2023.",
+   "evidence": [
+    {
+     "kind": "photo",
+     "src": "/assets/img/site/linga-2023-12-sm.webp",
+     "alt": "A dark stone Linga in a golden frame, lamps burning above it",
+     "caption": "The Linga, December 2023",
+     "width": 405,
+     "height": 720
+    },
+    {
+     "kind": "photo",
+     "src": "/assets/img/site/procession-2023-01-sm.webp",
+     "alt": "Devotees carrying the decorated deity in a procession",
+     "caption": "Procession, January 2023",
+     "width": 720,
+     "height": 405
+    },
+    {
+     "kind": "photo",
+     "src": "/assets/img/site/kola-2023-01-sm.webp",
+     "alt": "A bhoota in a yellow mask and a tall silver crown, holding a sword",
+     "caption": "Bhoota Kola, January 2023",
+     "width": 405,
+     "height": 720
+    },
+    {
+     "kind": "link",
+     "href": "/gallery/#2023",
+     "label": "All the photographs from 2023"
+    }
+   ],
+   "source": "The temple’s photographs"
+  },
+  {
+   "id": "renovations",
+   "age": "recorded",
+   "year": "2014",
+   "when": "1985, 2005 and 2014",
+   "title": "Three renovations",
+   "text": "With devotees’ contributions, the Somanatheshwara temple was renovated in 1985, 2005 and 2014, which kept its inner prakara in good shape.",
+   "evidence": [],
+   "source": "The renovation appeal, 2024"
+  },
+  {
+   "gap": "About five centuries"
+  },
+  {
+   "id": "1487-record",
+   "age": "recorded",
+   "year": "1487",
+   "when": "1487 AD",
+   "title": "Named in a record of 1487 AD",
+   "text": "Nellitheertha is mentioned in a record from 1487 AD. The temple is older: evidence at the place suggests it stood for centuries before.",
+   "evidence": [
+    {
+     "kind": "link",
+     "href": "/history/",
+     "label": "History and origin"
+    }
+   ],
+   "source": "History and origin, on this site"
+  },
+  {
+   "id": "chowta-and-jain",
+   "age": "recorded",
+   "year": "",
+   "when": "Date unknown",
+   "title": "The Chowtas, and Jain influence",
+   "text": "The region was under the administration of the Chowta family, and the temple flourished under them. Artefacts at the temple point to Jain influence, perhaps under the Jain kings of the region.",
+   "evidence": [
+    {
+     "kind": "link",
+     "href": "/history/#chowta",
+     "label": "The Chowta family"
+    },
+    {
+     "kind": "link",
+     "href": "/history/#jain",
+     "label": "Jain influence"
+    }
+   ],
+   "source": "History and origin, on this site"
+  },
+  {
+   "id": "jabali",
+   "age": "legend",
+   "year": "",
+   "when": "As told",
+   "title": "Maharshi Jabali’s tapas",
+   "text": "Maharshi Jabali performed tapas here and brought the river Nandini to the earth. In answer to his prayers Sri Durgaparameshwari destroyed the demon Arunasura and settled at Kateel, which ties Nellitheertha to Kateel.",
+   "evidence": [
+    {
+     "kind": "link",
+     "href": "/story/",
+     "label": "The birth of Nellitheertha"
+    }
+   ],
+   "source": "The temple’s press release, 2024, and the story as told"
+  }
+ ]
+}

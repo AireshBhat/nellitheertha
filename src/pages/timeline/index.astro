@@ -1,0 +1,82 @@
+---
+// The timeline: newest first, in three ages (living memory, recorded, legend). Each event is a <details>: closed, it is
+// its date, title and what it has to show; open, its words, its videos and photographs, and where the claim comes from.
+// One is open at a time (name="tl"), and its address (/timeline/#2024-10-17-guha-pravesha) opens it, so a link shared on
+// WhatsApp lands on that event. Videos are stills until tapped (scripts/play.ts). Data: src/content/timeline.json.
+import Page from '../../layouts/Page.astro';
+import data from '../../content/timeline.json';
+import { AGES, isGap, proofLine, timelineProblems, type Entry, type TimelineEvent } from '../../lib/timeline';
+import { mediaHtml } from '../../lib/updates';
+
+const entries = data.events as Entry[];
+const problems = timelineProblems(entries);
+if (problems.length) throw new Error(`src/content/timeline.json:\n${problems.join('\n')}`);
+const events = entries.filter((e): e is TimelineEvent => !isGap(e));
+const byAge = AGES.map((a) => ({ ...a, entries: entries.filter((e, i) => {
+  if (!isGap(e)) return e.age === a.id;
+  const prev = entries.slice(0, i).reverse().find((x) => !isGap(x)) as TimelineEvent | undefined; // a gap belongs to the age before it
+  return prev?.age === a.id;
+}) }));
+// The year is set large beside the first event of each year only.
+const firstOfYear = new Set(events.filter((e, i) => e.year && e.year !== events[i - 1]?.year).map((e) => e.id));
+const jump = [...new Set(events.filter((e) => e.age === 'living').map((e) => e.year))].map((y) => ({ href: `#${events.find((e) => e.year === y)!.id}`, label: y }))
+  .concat(AGES.filter((a) => a.id !== 'living').map((a) => ({ href: `#${a.id}`, label: a.title })));
+const neighbour = (e: TimelineEvent, step: number) => events[events.indexOf(e) + step];
+---
+<Page article title="Timeline" slug="timeline" eyebrow="ABOUT THE TEMPLE"
+  lead="What has happened at Nellitheertha, newest first, with the footage, photographs and records that show it."
+  description="The timeline of Sri Somanatheshwara Guhalaya, Nellitheertha: from the legend of Maharshi Jabali to the Brahmakalasha of 2026, with videos and photographs."
+  back={{ href: '/#pages', label: 'Home' }} next={{ href: '/history/', label: 'History and origin' }}>
+  <nav class="tl-jump" aria-label="Jump to">
+    {jump.map((j) => <a href={j.href}>{j.label}</a>)}
+  </nav>
+  <div class="tl">
+    {byAge.map((age) => (
+      <section class="tl-age" id={age.id} aria-labelledby={`${age.id}-title`}>
+        <h2 id={`${age.id}-title`}>{age.title}</h2>
+        <p class="tl-about">{age.about}</p>
+        <ol class="tl-list">
+          {age.entries.map((e) => isGap(e) ? (
+            <li class="tl-gap"><span>{e.gap}</span></li>
+          ) : (
+            <li class={`tl-event${e.coming ? ' coming' : ''}`} id={e.id}>
+              <span class="tl-year" aria-hidden="true">{firstOfYear.has(e.id) ? e.year : ''}</span>
+              <details class="tl-d" name="tl">
+                <summary>
+                  <span class="tl-when">{e.when}</span>
+                  {e.coming && <span class="tl-coming">Coming</span>}
+                  <span class="tl-title">{e.title}</span>
+                  {proofLine(e) && <span class="tl-proof">{proofLine(e)}</span>}
+                </summary>
+                <div class="tl-body">
+                  <p class="tl-text">{e.text}</p>
+                  {e.evidence.some((x) => x.kind !== 'link') && (
+                    <div class="tl-evidence">
+                      {e.evidence.map((x) => x.kind === 'video' ? (
+                        <div class="tl-clip"><Fragment set:html={mediaHtml(x.media)} /><p class="tl-cap">{x.caption}</p></div>
+                      ) : x.kind === 'photo' ? (
+                        <figure class="tl-photo"><img src={x.src} alt={x.alt} width={x.width} height={x.height} loading="lazy" decoding="async"><figcaption>{x.caption}</figcaption></figure>
+                      ) : null)}
+                    </div>
+                  )}
+                  {e.evidence.some((x) => x.kind === 'link') && (
+                    <ul class="tl-links">
+                      {e.evidence.map((x) => x.kind === 'link' && <li><a href={x.href}>{x.label}</a></li>)}
+                    </ul>
+                  )}
+                  <p class="tl-share" hidden><button type="button" data-share>Share this event</button><span class="tl-shared" role="status"></span></p>
+                  <p class="tl-source"><span class="tl-label">Source</span> {e.source}</p>
+                  <nav class="tl-step" aria-label="Neighbouring events">
+                    {neighbour(e, -1) ? <a href={`#${neighbour(e, -1).id}`} data-step><span class="tl-dir">Later</span> <span class="tl-t">{neighbour(e, -1).title}</span></a> : <span></span>}
+                    {neighbour(e, 1) && <a href={`#${neighbour(e, 1).id}`} data-step><span class="tl-dir">Earlier</span> <span class="tl-t">{neighbour(e, 1).title}</span></a>}
+                  </nav>
+                </div>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+  <script src="../../scripts/timeline.ts"></script>
+</Page>
