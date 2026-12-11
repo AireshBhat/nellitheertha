@@ -183,7 +183,7 @@ export function mediaHtml(m: Media | undefined, slow = false): string {
     const meta = `${clock(m.seconds)} · ${megabytes((slow ? f.light : f.main).bytes)}`;
     return `<a class="news-still${cls}"${lang} href="${esc(f.main.url)}" data-play data-main="${esc(f.main.url)}" data-light="${esc(f.light.url)}">`
       + `<span class="news-frame"><img src="${esc(m.poster)}" alt="" width="${m.width}" height="${m.height}" loading="lazy" decoding="async"><span class="news-play">${PLAY}</span></span>`
-      + `<span class="news-meta">${label}${meta}</span></a>`;
+      + `<span class="news-meta">${label}<span data-no-kn>${meta}</span></span></a>`;
   };
   const hidden = (s: string) => `<span class="vh">${s}, </span>`;
   const byLang = (l: 'en' | 'kn') => m.files.find((f) => f.lang === l);

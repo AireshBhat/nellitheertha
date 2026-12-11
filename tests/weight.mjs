@@ -10,7 +10,8 @@ const MB = 1024 * 1024;
 // Home, 2026-11-14: plus the Kannada beside the English text (the page's own HTML went from 12 to 18 KB); pictures unchanged.
 // Gallery and temple, 2026-12-08: plus the real 2024 photographs from the temple's WordPress site (six on the gallery,
 // 0.48 MB; Nagappa Kere on the temple page, 0.13 MB), 800 px as the temple published them.
-const LIMITS = { '': [1.5, 9.55], 'gallery/': [2.8, 3.3], 'brahmakalasha/': [0.25, 0.25], 'temple/': [0.8, 0.9] };
+// Timeline, 2026-12-12: every event starts closed, so its photographs and video stills load only when it is opened.
+const LIMITS = { '': [1.5, 9.55], 'timeline/': [0.3, 0.3], 'gallery/': [2.8, 3.3], 'brahmakalasha/': [0.25, 0.25], 'temple/': [0.8, 0.9] };
 const b = await launch();
 let over = 0;
 for (const [path, [first, full]] of Object.entries(LIMITS)) {

@@ -26,6 +26,8 @@ Hindu Religious Institutions and Charitable Endowments = ಹಿಂದೂ ಧಾ�
 Pejavar Math = ಪೇಜಾವರ ಮಠ; Sri Vishwaprasanna Theertha Swamiji = ಶ್ರೀ ವಿಶ್ವಪ್ರಸನ್ನ ತೀರ್ಥ ಸ್ವಾಮೀಜಿ; Sri Vidyendra Theertha Swamiji = ಶ್ರೀ ವಿದ್ಯೇಂದ್ರ ತೀರ್ಥ ಸ್ವಾಮೀಜಿ
 Sri Chitrapur Math = ಶ್ರೀ ಚಿತ್ರಾಪುರ ಮಠ; Kulai = ಕುಳಾಯಿ; Baggamajalu Brahmasri Subramanya Tantri = ಬಗ್ಗಮಜಲು ಬ್ರಹ್ಮಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ತಂತ್ರಿ
 Mangaluru Press Club = ಮಂಗಳೂರು ಪ್ರೆಸ್ ಕ್ಲಬ್; Mangaluru International Airport = ಮಂಗಳೂರು ಅಂತಾರಾಷ್ಟ್ರೀಯ ವಿಮಾನ ನಿಲ್ದಾಣ; laterite = ಮುರಕಲ್ಲು
+Sri Prasanna Bhat = ಶ್ರೀ ಪ್ರಸನ್ನ ಭಟ್; management committee = ವ್ಯವಸ್ಥಾಪನಾ ಸಮಿತಿ; renovation, Jeernoddhara = ಜೀರ್ಣೋದ್ಧಾರ; prakara = ಪ್ರಾಕಾರ; crore = ಕೋಟಿ
+Durgaparameshwari = ದುರ್ಗಾಪರಮೇಶ್ವರಿ; Arunasura = ಅರುಣಾಸುರ; river Nandini = ನಂದಿನಿ ನದಿ; tapas = ತಪಸ್ಸು; Alankara = ಅಲಂಕಾರ
 7:30 AM = ಬೆಳಗ್ಗೆ 7:30; 1:00 PM = ಮಧ್ಯಾಹ್ನ 1:00; 9:00 PM = ರಾತ್ರಿ 9:00; YouTube, Instagram, Facebook = ಯೂಟ್ಯೂಬ್, ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್, ಫೇಸ್‌ಬುಕ್
 Keep as written: web addresses, email addresses, phone numbers, account numbers, IFSC, UPI, PDF.`;
 

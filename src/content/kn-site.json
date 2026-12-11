@@ -2132,6 +2132,338 @@
   "<strong>Bathe first</strong>Bathe in Nagappa Kere and enter the cave in wet clothes.": {
    "kn": "<strong>ಮೊದಲು ಸ್ನಾನ ಮಾಡಿ</strong>ನಾಗಪ್ಪ ಕೆರೆಯಲ್ಲಿ ಸ್ನಾನ ಮಾಡಿ, ಒದ್ದೆ ಬಟ್ಟೆಯಲ್ಲೇ ಗುಹೆಯನ್ನು ಪ್ರವೇಶಿಸಿ.",
    "from": "claude: Sarvam broke the tags; built from the existing Kannada for this list. To be checked by a Kannada reader."
+  },
+  "Timeline": {
+   "kn": "ಕಾಲರೇಖೆ",
+   "from": "sarvam-105b, corrected in review by Claude: “ಕಾಲಗಣನೆ” is reckoning of time (a calendar); “ಕಾಲರೇಖೆ” is a timeline"
+  },
+  "Videos of the opening and of the Pejavar Swamiji’s visit, on the timeline": {
+   "kn": "ಗುಹಾಪ್ರವೇಶ ಮತ್ತು ಪೇಜಾವರ ಸ್ವಾಮೀಜಿಯವರ ಭೇಟಿಯ ವೀಡಿಯೊಗಳು, ಕಾಲರೇಖೆಯಲ್ಲಿ",
+   "from": "sarvam-105b, corrected in review by Claude: English “ಟೈಮ್‌ಲೈನ್” replaced; the opening is the Guha Pravesha, not of the guhalaya"
+  },
+  "<a href=\"/timeline/\">The timeline</a>, from the legend of Jabali to today, with the temple’s footage and records.": {
+   "kn": "<a href=\"/timeline/\">ಕಾಲರೇಖೆ</a>: ಜಾಬಾಲಿ ಮಹರ್ಷಿಗಳ ಐತಿಹ್ಯದಿಂದ ಇಂದಿನವರೆಗೆ, ದೇವಾಲಯದ ವೀಡಿಯೊಗಳು ಮತ್ತು ದಾಖಲೆಗಳೊಂದಿಗೆ.",
+   "from": "sarvam-translate:v1, corrected in review by Claude: the link covered the whole sentence; ಜಬಾಲಿ misspelt; “ದಂತಕಥೆ” (folk tale) for a sacred story replaced by ಐತಿಹ್ಯ"
+  },
+  "From the legend of Jabali to the Brahmakalasha, with footage and records": {
+   "kn": "ಜಾಬಾಲಿ ಮಹರ್ಷಿಗಳ ಐತಿಹ್ಯದಿಂದ ಬ್ರಹ್ಮಕಲಶದವರೆಗೆ, ವೀಡಿಯೊಗಳು ಮತ್ತು ದಾಖಲೆಗಳೊಂದಿಗೆ",
+   "from": "sarvam-105b, corrected in review by Claude: “ದಂತಕಥೆ” replaced by ಐತಿಹ್ಯ; “ದೃಶ್ಯಗಳು” (scenes) for footage replaced by ವೀಡಿಯೊಗಳು"
+  },
+  "What has happened at Nellitheertha, newest first, with the footage, photographs and records that show it.": {
+   "kn": "ನೆಲ್ಲಿತೀರ್ಥದಲ್ಲಿ ನಡೆದದ್ದು, ಇತ್ತೀಚಿನದು ಮೊದಲು, ಅದಕ್ಕೆ ಸಾಕ್ಷಿಯಾದ ವೀಡಿಯೊಗಳು, ಛಾಯಾಚಿತ್ರಗಳು ಮತ್ತು ದಾಖಲೆಗಳೊಂದಿಗೆ.",
+   "from": "sarvam-105b, corrected in review by Claude: “ಏನಾಗಿದೆ” read as a question; footage as ವೀಡಿಯೊಗಳು"
+  },
+  "Recorded": {
+   "kn": "ದಾಖಲೆಗಳಲ್ಲಿ",
+   "from": "sarvam-105b, corrected in review by Claude: “ದಾಖಲಿಸಲಾಗಿದೆ” is a verb (has been recorded); the heading means “in the records”"
+  },
+  "Legend": {
+   "kn": "ಐತಿಹ್ಯ",
+   "from": "sarvam-105b, corrected in review by Claude: “ದಂತಕಥೆ” (folk tale) replaced by ಐತಿಹ್ಯ, the word for a kshetra’s sacred lore"
+  },
+  "Living memory": {
+   "kn": "ಇತ್ತೀಚಿನ ವರ್ಷಗಳು",
+   "from": "sarvam-105b, corrected in review by Claude: “ಜೀವಂತ ನೆನಪು” is a literal calque; the heading means recent years"
+  },
+  "From 2023, with the temple’s own footage and photographs.": {
+   "kn": "2023 ರಿಂದ, ದೇವಾಲಯದ ಸ್ವಂತ ವೀಡಿಯೊಗಳು ಮತ್ತು ಛಾಯಾಚಿತ್ರಗಳೊಂದಿಗೆ.",
+   "from": "sarvam-105b, corrected in review by Claude: footage as ವೀಡಿಯೊಗಳು"
+  },
+  "20 to 30 December 2026": {
+   "kn": "20 ರಿಂದ 30 ಡಿಸೆಂಬರ್ 2026",
+   "from": "sarvam-105b"
+  },
+  "Coming": {
+   "kn": "ಮುಂಬರುವ",
+   "from": "sarvam-105b, corrected in review by Claude: “ಬರುತ್ತಿದೆ” (is coming) replaced by the adjective “upcoming”"
+  },
+  "Brahmakalasha of the renovated temple": {
+   "kn": "ಜೀರ್ಣೋದ್ಧಾರಗೊಂಡ ದೇವಾಲಯದ ಬ್ರಹ್ಮಕಲಶ",
+   "from": "sarvam-105b, corrected in review by Claude: renovation is ಜೀರ್ಣೋದ್ಧಾರ, as the temple writes it"
+  },
+  "Eleven days of rituals to consecrate the temple after its renovation.": {
+   "kn": "ಜೀರ್ಣೋದ್ಧಾರದ ನಂತರ ದೇವಾಲಯದ ಬ್ರಹ್ಮಕಲಶಾಭಿಷೇಕಕ್ಕಾಗಿ ಹನ್ನೊಂದು ದಿನಗಳ ಧಾರ್ಮಿಕ ವಿಧಿಗಳು.",
+   "from": "sarvam-105b, corrected in review by Claude: renovation as ಜೀರ್ಣೋದ್ಧಾರ; consecration here is the Brahmakalashabhisheka"
+  },
+  "Updates and videos from the temple": {
+   "kn": "ದೇವಾಲಯದ ಪ್ರಕಟಣೆಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳು",
+   "from": "sarvam-105b, corrected in review by Claude: the site calls updates ಪ್ರಕಟಣೆಗಳು"
+  },
+  "Share this event": {
+   "kn": "ಹಂಚಿಕೊಳ್ಳಿ",
+   "from": "sarvam-105b, corrected in review by Claude: “ಕಾರ್ಯಕ್ರಮ” (programme) does not fit a legend or a record; plain “Share”"
+  },
+  "<span class=\"tl-label\">Source</span> The Brahmakalasha invitation (patrike), 2026": {
+   "kn": "<span class=\"tl-label\">ಮೂಲ</span> ಬ್ರಹ್ಮಕಲಶ ಆಮಂತ್ರಣ (ಪತ್ರಿಕೆ), 2026",
+   "from": "sarvam-105b"
+  },
+  "Earlier": {
+   "kn": "ಹಿಂದಿನದು",
+   "from": "sarvam-105b, corrected in review by Claude: a noun for the earlier event, not the adverb"
+  },
+  "The cave opens for the season": {
+   "kn": "ತೀರ್ಥಸ್ನಾನಕ್ಕೆ ಗುಹೆ ತೆರೆಯಿತು",
+   "from": "sarvam-105b, corrected in review by Claude: “ಋತುವಿಗಾಗಿ ತೆರೆಯುತ್ತದೆ” was literal and in the present tense"
+  },
+  "17 October 2026": {
+   "kn": "17 ಅಕ್ಟೋಬರ್ 2026",
+   "from": "sarvam-translate:v1"
+  },
+  "On Tula Sankramana the cave opened for Theertha Snana, from 7:30 AM to 1:00 PM each day, until Mesha Sankramana on 14 April 2027.": {
+   "kn": "ತುಲಾ ಸಂಕ್ರಮಣದಂದು ತೀರ್ಥಸ್ನಾನಕ್ಕಾಗಿ ಗುಹೆ ತೆರೆಯಿತು: ಪ್ರತಿದಿನ ಬೆಳಗ್ಗೆ 7:30 ರಿಂದ ಮಧ್ಯಾಹ್ನ 1:00 ರವರೆಗೆ, 14 ಏಪ್ರಿಲ್ 2027 ರ ಮೇಷ ಸಂಕ್ರಮಣದವರೆಗೆ.",
+   "from": "sarvam-105b, corrected in review by Claude: “April” was left in English"
+  },
+  "Dates and hours for the cave": {
+   "kn": "ಗುಹೆಯ ದಿನಾಂಕಗಳು ಮತ್ತು ಸಮಯಗಳು",
+   "from": "sarvam-105b"
+  },
+  "<span class=\"tl-label\">Source</span> The temple’s notice for 2026, on its earlier website": {
+   "kn": "<span class=\"tl-label\">ಮೂಲ</span> ದೇವಾಲಯದ 2026ರ ಸೂಚನೆ, ಹಿಂದಿನ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ",
+   "from": "sarvam-105b, corrected in review by Claude: smoother word order"
+  },
+  "Later": {
+   "kn": "ನಂತರದ್ದು",
+   "from": "sarvam-105b, corrected in review by Claude: a noun for the later event, not the adverb"
+  },
+  "Pejavar Swamiji bathes in the cave": {
+   "kn": "ಪೇಜಾವರ ಶ್ರೀಪಾದರ ದಿವ್ಯ ದರ್ಶನ ಮತ್ತು ತೀರ್ಥಸ್ನಾನ",
+   "from": "sarvam-105b, corrected in review by Claude: the title as in the temple’s own Kannada on its 2024 website"
+  },
+  "27 October 2024": {
+   "kn": "27 ಅಕ್ಟೋಬರ್ 2024",
+   "from": "sarvam-translate:v1"
+  },
+  "3 videos": {
+   "kn": "3 ವೀಡಿಯೊಗಳು",
+   "from": "sarvam-105b"
+  },
+  "Sri Vishwaprasanna Theertha Swamiji of Pejavar Math visited Nellitheertha and bathed in the lake inside the cave. Sri Prasanna Bhat welcomed and honoured him on behalf of the temple’s management committee.": {
+   "kn": "ಪೇಜಾವರ ಮಠದ ಶ್ರೀ ವಿಶ್ವಪ್ರಸನ್ನ ತೀರ್ಥ ಸ್ವಾಮೀಜಿಯವರು ನೆಲ್ಲಿತೀರ್ಥಕ್ಕೆ ಭೇಟಿ ನೀಡಿ ಗುಹಾ ತೀರ್ಥಸ್ನಾನಗೈದರು. ದೇವಳದ ವ್ಯವಸ್ಥಾಪನಾ ಸಮಿತಿಯ ಪರವಾಗಿ ಶ್ರೀ ಪ್ರಸನ್ನ ಭಟ್ ಅವರು ಸ್ವಾಗತಿಸಿ ಗೌರವಿಸಿದರು.",
+   "from": "sarvam-105b, corrected in review by Claude: phrasing from the temple’s own Kannada on its 2024 website"
+  },
+  "Bathing in the kere, then into the cave": {
+   "kn": "ಕೆರೆಯಲ್ಲಿ ಸ್ನಾನ, ನಂತರ ಗುಹೆಯೊಳಗೆ",
+   "from": "sarvam-105b"
+  },
+  "Prayer at the shrine": {
+   "kn": "ದೇವರ ಸನ್ನಿಧಿಯಲ್ಲಿ ಪ್ರಾರ್ಥನೆ",
+   "from": "sarvam-105b"
+  },
+  "Devotees offer fruit and seek blessings": {
+   "kn": "ಭಕ್ತರು ಹಣ್ಣುಗಳನ್ನು ಅರ್ಪಿಸಿ ಆಶೀರ್ವಾದ ಪಡೆಯುತ್ತಾರೆ",
+   "from": "sarvam-105b"
+  },
+  "<span class=\"tl-label\">Source</span> The temple’s notice of 27 October 2024, on its earlier website": {
+   "kn": "<span class=\"tl-label\">ಮೂಲ</span> ದೇವಾಲಯದ ಹಿಂದಿನ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿರುವ 27 ಅಕ್ಟೋಬರ್ 2024 ರ ಸೂಚನೆ",
+   "from": "sarvam-105b"
+  },
+  "Guha Pravesha: the cave opens": {
+   "kn": "ಗುಹಾಪ್ರವೇಶ ಉದ್ಘಾಟನೆ",
+   "from": "sarvam-105b, corrected in review by Claude: “ಗುಹೆ ತೆರೆದಿರುತ್ತದೆ” (the cave is open) replaced by the phrase in the temple’s own Kannada on its 2024 website"
+  },
+  "17 October 2024": {
+   "kn": "17 ಅಕ್ಟೋಬರ್ 2024",
+   "from": "sarvam-105b"
+  },
+  "2 videos · 5 photos": {
+   "kn": "2 ವೀಡಿಯೊಗಳು · 5 ಫೋಟೋಗಳು",
+   "from": "sarvam-105b"
+  },
+  "The season’s Theertha Snana began with rituals led by Baggamajalu Brahmasri Subramanya Tantri. Sri Vidyendra Theertha Swamiji of Sri Chitrapur Math, Kulai, lit the lamp.": {
+   "kn": "ಬಗ್ಗಮಜಲು ಬ್ರಹ್ಮಶ್ರೀ ಸುಬ್ರಹ್ಮಣ್ಯ ತಂತ್ರಿಗಳ ನೇತೃತ್ವದಲ್ಲಿ ನಡೆದ ಧಾರ್ಮಿಕ ವಿಧಿಗಳೊಂದಿಗೆ ಈ ಋತುವಿನ ತೀರ್ಥಸ್ನಾನ ಆರಂಭವಾಯಿತು. ಕುಳಾಯಿ ಶ್ರೀ ಚಿತ್ರಾಪುರ ಮಠದ ಶ್ರೀ ವಿದ್ಯೇಂದ್ರ ತೀರ್ಥ ಸ್ವಾಮೀಜಿಯವರು ದೀಪ ಪ್ರಜ್ವಲನೆ ಮಾಡಿದರು.",
+   "from": "sarvam-105b, corrected in review by Claude: rituals as ಧಾರ್ಮಿಕ ವಿಧಿಗಳು; lighting the lamp as ದೀಪ ಪ್ರಜ್ವಲನೆ, as the site already writes it"
+  },
+  "Lighting the lamp": {
+   "kn": "ದೀಪ ಪ್ರಜ್ವಲನೆ",
+   "from": "sarvam-105b, corrected in review by Claude: as the site already writes it"
+  },
+  "Aarati inside the cave": {
+   "kn": "ಗುಹೆಯ ಒಳಗೆ ಆರತಿ",
+   "from": "sarvam-105b"
+  },
+  "The lamp": {
+   "kn": "ದೀಪ",
+   "from": "sarvam-105b"
+  },
+  "At Nagappa Kere": {
+   "kn": "ನಾಗಪ್ಪ ಕೆರೆಯ ಬಳಿ",
+   "from": "sarvam-105b"
+  },
+  "Bathing before the cave": {
+   "kn": "ಗುಹೆಗೆ ಹೋಗುವ ಮೊದಲು ಸ್ನಾನ",
+   "from": "sarvam-105b, corrected in review by Claude: “ಗುಹೆಯ ಮೊದಲು” was unclear"
+  },
+  "<span class=\"tl-label\">Source</span> The temple’s press release and notice of October 2024": {
+   "kn": "<span class=\"tl-label\">ಮೂಲ</span> ದೇವಾಲಯದ ಪತ್ರಿಕಾ ಪ್ರಕಟಣೆ ಮತ್ತು ಸೂಚನೆ, ಅಕ್ಟೋಬರ್ 2024",
+   "from": "sarvam-105b, corrected in review by Claude: “ಪ್ರಕಟಣೆ ಮತ್ತು ಪ್ರಕಟಣೆ” repeated a word"
+  },
+  "Announced at the Mangaluru Press Club": {
+   "kn": "ಮಂಗಳೂರು ಪ್ರೆಸ್ ಕ್ಲಬ್‌ನಲ್ಲಿ ಘೋಷಿಸಲಾಯಿತು",
+   "from": "sarvam-105b"
+  },
+  "16 October 2024": {
+   "kn": "16 ಅಕ್ಟೋಬರ್ 2024",
+   "from": "sarvam-translate:v1"
+  },
+  "1 photo": {
+   "kn": "1 ಫೋಟೋ",
+   "from": "sarvam-105b"
+  },
+  "The temple announced the season’s Guha Pravesha and Theertha Snana, and asked devotees to support the renovation.": {
+   "kn": "ದೇವಾಲಯವು ಈ ಋತುವಿನ ಗುಹಾಪ್ರವೇಶ ಮತ್ತು ತೀರ್ಥಸ್ನಾನವನ್ನು ಘೋಷಿಸಿತು ಮತ್ತು ಜೀರ್ಣೋದ್ಧಾರಕ್ಕೆ ಬೆಂಬಲ ನೀಡುವಂತೆ ಭಕ್ತರನ್ನು ಕೇಳಿಕೊಂಡಿತು.",
+   "from": "sarvam-105b, corrected in review by Claude: ಗುಹಾಪ್ರವೇಶ as one word, per the glossary"
+  },
+  "At the Press Club": {
+   "kn": "ಪ್ರೆಸ್ ಕ್ಲಬ್‌ನಲ್ಲಿ",
+   "from": "sarvam-105b"
+  },
+  "<span class=\"tl-label\">Source</span> The temple’s press release, 16 October 2024": {
+   "kn": "<span class=\"tl-label\">ಮೂಲ</span> ದೇವಾಲಯದ ಪತ್ರಿಕಾ ಪ್ರಕಟಣೆ, 16 ಅಕ್ಟೋಬರ್ 2024",
+   "from": "sarvam-105b, corrected in review by Claude: “October” was left in English"
+  },
+  "The renovation appeal": {
+   "kn": "ಜೀರ್ಣೋದ್ಧಾರದ ಮನವಿ",
+   "from": "sarvam-105b"
+  },
+  "June 2024": {
+   "kn": "ಜೂನ್ 2024",
+   "from": "sarvam-105b"
+  },
+  "The renovation committee printed its appeal to devotees, with the estimates for the works.": {
+   "kn": "ಜೀರ್ಣೋದ್ಧಾರ ಸಮಿತಿಯು ಕಾಮಗಾರಿಗಳ ಅಂದಾಜು ಪಟ್ಟಿಯೊಂದಿಗೆ ಭಕ್ತರಿಗೆ ತನ್ನ ಮನವಿಯನ್ನು ಮುದ್ರಿಸಿತು.",
+   "from": "sarvam-105b"
+  },
+  "The appeal, the estimates and the committees": {
+   "kn": "ಮನವಿ, ಅಂದಾಜು ಪಟ್ಟಿಗಳು ಮತ್ತು ಸಮಿತಿಗಳು",
+   "from": "sarvam-105b"
+  },
+  "The appeal as printed (PDF, 2 pages)": {
+   "kn": "ಮುದ್ರಿತವಾದ ಮನವಿ (PDF, 2 ಪುಟಗಳು)",
+   "from": "sarvam-105b, corrected in review by Claude: “pages” was left in English; matches the appeal page"
+  },
+  "<span class=\"tl-label\">Source</span> The appeal, as printed": {
+   "kn": "<span class=\"tl-label\">ಮೂಲ</span> ಮುದ್ರಿತವಾದ ಮನವಿ",
+   "from": "sarvam-105b, corrected in review by Claude: matches the appeal page"
+  },
+  "The government approves the renovation": {
+   "kn": "ಜೀರ್ಣೋದ್ಧಾರಕ್ಕೆ ಸರ್ಕಾರದ ಅನುಮೋದನೆ",
+   "from": "sarvam-105b, corrected in review by Claude: the present tense read as news; a title"
+  },
+  "21 February 2024": {
+   "kn": "21 ಫೆಬ್ರವರಿ 2024",
+   "from": "sarvam-105b"
+  },
+  "The Hindu Religious Institutions and Charitable Endowments Department, Government of Karnataka, approved the plans and estimates for the renovation, about ₹2.25 crore.": {
+   "kn": "ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಹಿಂದೂ ಧಾರ್ಮಿಕ ಸಂಸ್ಥೆಗಳು ಮತ್ತು ಧರ್ಮಾದಾಯ ದತ್ತಿ ಇಲಾಖೆಯು ಸುಮಾರು ₹2.25 ಕೋಟಿ ವೆಚ್ಚದ ಜೀರ್ಣೋದ್ಧಾರ ಯೋಜನೆಗಳು ಮತ್ತು ಅಂದಾಜು ಪಟ್ಟಿಗೆ ಅನುಮೋದನೆ ನೀಡಿದೆ.",
+   "from": "sarvam-105b"
+  },
+  "<span class=\"tl-label\">Source</span> The renovation appeal, citing order DVS:MSC 229/2023/292129/F3": {
+   "kn": "<span class=\"tl-label\">ಮೂಲ</span> ಜೀರ್ಣೋದ್ಧಾರ ಮನವಿ, ಆದೇಶ DVS:MSC 229/2023/292129/F3 ಅನ್ನು ಉಲ್ಲೇಖಿಸಿ",
+   "from": "sarvam-105b"
+  },
+  "Alankara, pooja and Bhoota Kola": {
+   "kn": "ಅಲಂಕಾರ, ಪೂಜೆ ಮತ್ತು ಭೂತಕೋಲ",
+   "from": "sarvam-105b, corrected in review by Claude: ಭೂತಕೋಲ as one word, per the glossary"
+  },
+  "January and December 2023": {
+   "kn": "ಜನವರಿ ಮತ್ತು ಡಿಸೆಂಬರ್ 2023",
+   "from": "sarvam-105b"
+  },
+  "3 photos": {
+   "kn": "3 ಫೋಟೋಗಳು",
+   "from": "sarvam-105b"
+  },
+  "Photographs from the temple’s festivals in January and December 2023.": {
+   "kn": "ಜನವರಿ ಮತ್ತು ಡಿಸೆಂಬರ್ 2023 ರಲ್ಲಿ ನಡೆದ ದೇವಾಲಯದ ಉತ್ಸವಗಳ ಛಾಯಾಚಿತ್ರಗಳು.",
+   "from": "sarvam-105b"
+  },
+  "The Linga, December 2023": {
+   "kn": "ಲಿಂಗ, ಡಿಸೆಂಬರ್ 2023",
+   "from": "sarvam-105b"
+  },
+  "All the photographs from 2023": {
+   "kn": "2023 ರ ಎಲ್ಲಾ ಛಾಯಾಚಿತ್ರಗಳು",
+   "from": "sarvam-105b"
+  },
+  "<span class=\"tl-label\">Source</span> The temple’s photographs": {
+   "kn": "<span class=\"tl-label\">ಮೂಲ</span> ದೇವಾಲಯದ ಛಾಯಾಚಿತ್ರಗಳು",
+   "from": "sarvam-105b"
+  },
+  "Three renovations": {
+   "kn": "ಮೂರು ಜೀರ್ಣೋದ್ಧಾರಗಳು",
+   "from": "sarvam-105b"
+  },
+  "What the records and the place itself tell.": {
+   "kn": "ದಾಖಲೆಗಳು ಮತ್ತು ಕ್ಷೇತ್ರವೇ ಹೇಳುವ ಇತಿಹಾಸ.",
+   "from": "sarvam-105b, corrected in review by Claude: an unfinished clause"
+  },
+  "1985, 2005 and 2014": {
+   "kn": "1985, 2005 ಮತ್ತು 2014",
+   "from": "sarvam-105b"
+  },
+  "With devotees’ contributions, the Somanatheshwara temple was renovated in 1985, 2005 and 2014, which kept its inner prakara in good shape.": {
+   "kn": "ಭಕ್ತರ ಕೊಡುಗೆಯೊಂದಿಗೆ, ಸೋಮನಾಥೇಶ್ವರ ದೇವಾಲಯವನ್ನು 1985, 2005 ಮತ್ತು 2014 ರಲ್ಲಿ ಜೀರ್ಣೋದ್ಧಾರ ಮಾಡಲಾಯಿತು, ಇದು ಅದರ ಒಳಗಿನ ಪ್ರಾಕಾರವನ್ನು ಉತ್ತಮ ಸ್ಥಿತಿಯಲ್ಲಿರಿಸಿದೆ.",
+   "from": "sarvam-105b"
+  },
+  "<span class=\"tl-label\">Source</span> The renovation appeal, 2024": {
+   "kn": "<span class=\"tl-label\">ಮೂಲ</span> ಜೀರ್ಣೋದ್ಧಾರ ಮನವಿ, 2024",
+   "from": "sarvam-105b, corrected in review by Claude: a stray subject ending (ಮನವಿಯು)"
+  },
+  "About five centuries": {
+   "kn": "ಸುಮಾರು ಐದು ಶತಮಾನಗಳು",
+   "from": "sarvam-105b, corrected in review by Claude: “ಹಿಂದೆ” (ago) was added; it marks a span, not a date"
+  },
+  "1487 AD": {
+   "kn": "ಕ್ರಿ.ಶ. 1487",
+   "from": "sarvam-translate:v1"
+  },
+  "<span class=\"tl-label\">Source</span> History and origin, on this site": {
+   "kn": "<span class=\"tl-label\">ಮೂಲ</span> ಇತಿಹಾಸ ಮತ್ತು ಮೂಲ, ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ",
+   "from": "sarvam-105b, corrected in review by Claude: “ತಾಣ” is unusual for a website"
+  },
+  "The Chowtas, and Jain influence": {
+   "kn": "ಚೌಟರು, ಮತ್ತು ಜೈನ ಪ್ರಭಾವ",
+   "from": "sarvam-105b"
+  },
+  "Date unknown": {
+   "kn": "ದಿನಾಂಕ ತಿಳಿದಿಲ್ಲ",
+   "from": "sarvam-105b"
+  },
+  "The region was under the administration of the Chowta family, and the temple flourished under them. Artefacts at the temple point to Jain influence, perhaps under the Jain kings of the region.": {
+   "kn": "ಈ ಪ್ರದೇಶವು ಚೌಟ ಕುಟುಂಬದ ಆಡಳಿತದಲ್ಲಿತ್ತು ಮತ್ತು ಅವರ ಆಳ್ವಿಕೆಯಲ್ಲಿ ದೇವಾಲಯವು ಪ್ರವರ್ಧಮಾನಕ್ಕೆ ಬಂದಿತು. ದೇವಾಲಯದಲ್ಲಿರುವ ಕಲಾಕೃತಿಗಳು ಜೈನ ಪ್ರಭಾವವನ್ನು ಸೂಚಿಸುತ್ತವೆ, ಬಹುಶಃ ಈ ಪ್ರದೇಶದ ಜೈನ ರಾಜರ ಕಾಲದಲ್ಲಿ.",
+   "from": "sarvam-105b"
+  },
+  "Maharshi Jabali’s tapas": {
+   "kn": "ಜಾಬಾಲಿ ಮಹರ್ಷಿಗಳ ತಪಸ್ಸು",
+   "from": "sarvam-105b, corrected in review by Claude: the name as in the glossary"
+  },
+  "As it has been told.": {
+   "kn": "ಪರಂಪರೆಯಿಂದ ಹೇಳಿಕೊಂಡು ಬಂದಂತೆ.",
+   "from": "sarvam-105b, corrected in review by Claude: “ಹೇಳಿದಂತೆ” (as said) loses “handed down”"
+  },
+  "As told": {
+   "kn": "ಐತಿಹ್ಯದಂತೆ",
+   "from": "sarvam-105b, corrected in review by Claude: matches the Legend heading"
+  },
+  "Maharshi Jabali performed tapas here and brought the river Nandini to the earth. In answer to his prayers Sri Durgaparameshwari destroyed the demon Arunasura and settled at Kateel, which ties Nellitheertha to Kateel.": {
+   "kn": "ಜಾಬಾಲಿ ಮಹರ್ಷಿಗಳು ಇಲ್ಲಿ ತಪಸ್ಸು ಮಾಡಿ ನಂದಿನಿ ನದಿಯನ್ನು ಭೂಮಿಗೆ ತಂದರು. ಅವರ ಪ್ರಾರ್ಥನೆಗೆ ಒಲಿದು ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿಯು ಅರುಣಾಸುರನನ್ನು ಸಂಹರಿಸಿ ಕಟೀಲಿನಲ್ಲಿ ನೆಲೆಸಿದಳು. ಹೀಗೆ ನೆಲ್ಲಿತೀರ್ಥಕ್ಕೂ ಕಟೀಲಿಗೂ ನಂಟಿದೆ.",
+   "from": "sarvam-105b, corrected in review by Claude: ಕಟೀಲ → ಕಟೀಲು’s forms; “ಉತ್ತರವಾಗಿ” (as an answer) for a deity’s grace; smoother ending"
+  },
+  "<span class=\"tl-label\">Source</span> The temple’s press release, 2024, and the story as told": {
+   "kn": "<span class=\"tl-label\">ಮೂಲ</span> ದೇವಾಲಯದ ಪತ್ರಿಕಾ ಪ್ರಕಟಣೆ, 2024, ಮತ್ತು ಪರಂಪರೆಯ ಕಥೆ",
+   "from": "sarvam-105b, corrected in review by Claude: “ಹೇಳಲಾದ ಕಥೆ” was literal"
+  },
+  "Next: History and origin": {
+   "kn": "ಮುಂದಿನದು: ಇತಿಹಾಸ ಮತ್ತು ಮೂಲ",
+   "from": "sarvam-105b"
+  },
+  "Named in a record of 1487 AD": {
+   "kn": "ಕ್ರಿ.ಶ. 1487 ರ ದಾಖಲೆಯಲ್ಲಿ ಉಲ್ಲೇಖ",
+   "from": "sarvam-105b, corrected in review by Claude: a title, not a sentence with no subject"
+  },
+  "Nellitheertha is mentioned in a record from 1487 AD. The temple is older: evidence at the place suggests it stood for centuries before.": {
+   "kn": "ಕ್ರಿ.ಶ. 1487 ರ ದಾಖಲೆಯಲ್ಲಿ ನೆಲ್ಲಿತೀರ್ಥವನ್ನು ಉಲ್ಲೇಖಿಸಲಾಗಿದೆ. ಈ ದೇವಾಲಯವು ಅದಕ್ಕಿಂತ ಹಳೆಯದು: ಸ್ಥಳದಲ್ಲಿನ ಪುರಾವೆಗಳು ಇದು ಶತಮಾನಗಳ ಹಿಂದೆಯೇ ಅಸ್ತಿತ್ವದಲ್ಲಿತ್ತು ಎಂಬುದನ್ನು ಸೂಚಿಸುತ್ತವೆ.",
+   "from": "sarvam-105b"
   }
  }
 }
