@@ -704,3 +704,5 @@ body[data-language="kn"] .en-only{display:none!important}
 .tl-clip .news-still{width:min(100%,calc(62svh * var(--r,1.7778)))}
 .tl-clip:first-child .news-play{width:64px;height:64px;margin:-32px 0 0 -32px}
 .tl-clip .news-meta{font-size:14px}
+.bank-details .bank-regular{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.bank-details .bank-label{font-size:15px;color:var(--ink-2);margin-bottom:6px}
