@@ -706,3 +706,12 @@ body[data-language="kn"] .en-only{display:none!important}
 .tl-clip .news-meta{font-size:14px}
 .bank-details .bank-regular{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 .bank-details .bank-label{font-size:15px;color:var(--ink-2);margin-bottom:6px}
+/* Small copy buttons beside each bank detail. */
+.acct-row{display:flex;align-items:center;gap:8px}
+.copy-btn{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;margin:-8px 0;padding:0;border:0;background:none;color:var(--ink-2);cursor:pointer;border-radius:8px}
+.copy-btn:hover,.copy-btn:focus-visible{color:var(--ink)}
+.copy-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.copy-btn .i-tick{display:none}
+.copy-btn.done{color:var(--ink)}
+.copy-btn.done .i-copy{display:none}
+.copy-btn.done .i-tick{display:inline;stroke-width:2.4}

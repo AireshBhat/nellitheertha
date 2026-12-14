@@ -5,10 +5,6 @@
    "kn": "ಶ್ರೀ ಸೋಮನಾಥೇಶ್ವರ ಗುಹಾಲಯ<br>ಕೊಂಪದವು ಗ್ರಾಮ, ಅಂಚೆ: ನೀರುಡೆ, ಮಂಗಳೂರು - 574144, ದ. ಕ.",
    "from": "patrike"
   },
-  "Sri Somanatheshwara Temple Jirnoddhara Samiti<br>Karnataka Bank, Aikala Branch<br>Current account 0122500100786201<br>IFSC KARB0000012<br>UPI 9986376974@kbl": {
-   "kn": "ಶ್ರೀ ಸೋಮನಾಥೇಶ್ವರ ದೇವಸ್ಥಾನ ಜೀರ್ಣೋದ್ಧಾರ ಸಮಿತಿ<br>ಕರ್ಣಾಟಕ ಬ್ಯಾಂಕ್, ಐಕಳ ಶಾಖೆ<br>ಚಾಲ್ತಿ ಖಾತೆ ನಂ. : 0122500100786201<br>IFSC KARB0000012<br>UPI 9986376974@kbl",
-   "from": "patrike"
-  },
   "Nellitheertha": {
    "kn": "ನೆಲ್ಲಿತೀರ್ಥ",
    "from": "patrike"
@@ -2469,9 +2465,45 @@
    "kn": "ಧನಸಹಾಯ ಮಾಡುವವರು ಇದಕ್ಕೆ ಜಮಾ ಮಾಡಬಹುದು.",
    "from": "hand: bank notice photo sent by Airesh"
   },
-  "Shri Somanatheshwara Guhalaya, Shri Kshethra Nellitheertha<br>Canara Bank, Kompadavu Branch<br>Savings account 9029101000124<br>Annadana fund account 110018762726<br>IFSC CNRB0009029": {
-   "kn": "Shree Somanatheshwara Guhalaya, Shree Kshethra Nellitheertha<br>ಕೆನರಾ ಬ್ಯಾಂಕ್, ಕೊಂಪದವು ಶಾಖೆ<br>ಉಳಿತಾಯ ಖಾತೆ ನಂ.: 9029101000124<br>ಅನ್ನದಾನ ನಿಧಿ: 110018762726<br>IFSC: CNRB0009029",
+  "Sri Somanatheshwara Temple Jirnoddhara Samiti": {
+   "kn": "ಶ್ರೀ ಸೋಮನಾಥೇಶ್ವರ ದೇವಸ್ಥಾನ ಜೀರ್ಣೋದ್ಧಾರ ಸಮಿತಿ",
+   "from": "patrike"
+  },
+  "Karnataka Bank, Aikala Branch": {
+   "kn": "ಕರ್ಣಾಟಕ ಬ್ಯಾಂಕ್, ಐಕಳ ಶಾಖೆ",
+   "from": "patrike"
+  },
+  "Current account 0122500100786201": {
+   "kn": "ಚಾಲ್ತಿ ಖಾತೆ ನಂ. : 0122500100786201",
+   "from": "patrike"
+  },
+  "IFSC KARB0000012": {
+   "kn": "IFSC KARB0000012",
+   "from": "same"
+  },
+  "UPI 9986376974@kbl": {
+   "kn": "UPI 9986376974@kbl",
+   "from": "same"
+  },
+  "Shri Somanatheshwara Guhalaya, Shri Kshethra Nellitheertha": {
+   "kn": "Shree Somanatheshwara Guhalaya, Shree Kshethra Nellitheertha",
    "from": "hand: bank notice photo sent by Airesh"
+  },
+  "Canara Bank, Kompadavu Branch": {
+   "kn": "ಕೆನರಾ ಬ್ಯಾಂಕ್, ಕೊಂಪದವು ಶಾಖೆ",
+   "from": "hand: bank notice photo sent by Airesh"
+  },
+  "Savings account 9029101000124": {
+   "kn": "ಉಳಿತಾಯ ಖಾತೆ ನಂ.: 9029101000124",
+   "from": "hand: bank notice photo sent by Airesh"
+  },
+  "Annadana fund account 110018762726": {
+   "kn": "ಅನ್ನದಾನ ನಿಧಿ: 110018762726",
+   "from": "hand: bank notice photo sent by Airesh"
+  },
+  "IFSC CNRB0009029": {
+   "kn": "IFSC: CNRB0009029",
+   "from": "same"
   }
  }
 }

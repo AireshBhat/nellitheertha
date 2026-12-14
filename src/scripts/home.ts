@@ -421,4 +421,12 @@ function both(el, en, kn) {
     try { await navigator.clipboard.writeText('0122500100786201'); both(label, 'Account number copied', KN.copied); copyButton.classList.add('copied'); }
     catch { both(label, 'Select and copy: 0122500100786201', KN.selectAndCopy('0122500100786201')); }
   });
+
+  // Copy icons beside each bank detail.
+  document.querySelectorAll('.copy-btn').forEach((b) => b.addEventListener('click', async () => {
+    const v = b.dataset.copy;
+    try { await navigator.clipboard.writeText(v); }
+    catch { const r = document.createRange(); const t = b.previousElementSibling; r.selectNodeContents(t); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); return; }
+    b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1800);
+  }));
 })();
