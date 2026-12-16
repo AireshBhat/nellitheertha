@@ -1,5 +1,7 @@
 ---
 import LanguageSwitch from './LanguageSwitch.astro';
+import { UPI } from '../lib/brahmakalasha';
+const COPY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-copy"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></g><path class="i-tick" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
 ---
@@ -9,14 +11,27 @@ const { home = false } = Astro.props;
     <svg viewBox="0 0 24 24" aria-hidden="true"><mask id="mark-glint" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g class="glint" transform="translate(12 10.75)"><animateTransform attributeName="transform" type="translate" values="12 10.75;12 10.75;12.7 11;13.15 11.75;13.15 18.95;13.7 19;16.9 19;18.45 18.82;18.45 18.82" keyTimes="0;0.3056;0.3389;0.3722;0.4944;0.5222;0.6167;0.6556;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .6 1;.4 0 .6 1;.5 0 .9 .6;.2 .8 .4 1;0 0 1 1;0 0 1 1;0 0 1 1" dur="3.6s" begin="0.8s" repeatCount="indefinite" fill="freeze"/><g transform="scale(0)"><animateTransform attributeName="transform" type="scale" values="0;0;1;1;.6;0;0" keyTimes="0;0.3056;0.3278;0.6167;0.6556;0.6722;1" calcMode="spline" keySplines="0 0 1 1;.2 .8 .4 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1" dur="3.6s" begin="0.8s" repeatCount="indefinite" fill="freeze"/><circle r=".62" fill="#000"/></g></g></mask><path d="M3,22V11A9,9 0 0 1 21,11V22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10,18.3V11.8A2,1.8 0 0 1 14,11.8V18.3ZM7.2,18H16.8L18.6,18.35Q19.3,18.8 18.5,19.25L16.8,20H16L15,21H16.2V23H7.8V21H9L8,20H7.2Z" fill="currentColor" mask="url(#mark-glint)"/><g class="drip" transform="translate(12 2.6)"><animateTransform attributeName="transform" type="translate" values="12 2.6;12 2.6;12 7.78;12 8.6;18.75 19.1;18.75 19.1;18.75 21.7;18.75 21.7" keyTimes="0;0.2083;0.3056;0.325;0.3278;0.7556;0.8472;1" calcMode="spline" keySplines="0 0 1 1;.5 0 .9 .6;0 0 1 1;0 0 1 1;0 0 1 1;.5 0 .9 .6;0 0 1 1" dur="3.6s" begin="0.8s" repeatCount="indefinite" fill="freeze"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.7917;0.8472;1" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1" dur="3.6s" begin="0.8s" repeatCount="indefinite" fill="freeze"/><g transform="scale(0)"><animateTransform attributeName="transform" type="scale" values="0;1;1;0;0;.75;.75;.75" keyTimes="0;0.1667;0.3056;0.325;0.6611;0.7389;0.8472;1" calcMode="spline" keySplines=".2 .8 .4 1;0 0 1 1;.4 0 .6 1;0 0 1 1;.2 .8 .4 1;0 0 1 1;0 0 1 1" dur="3.6s" begin="0.8s" repeatCount="indefinite" fill="freeze"/><path d="M0,0C.32,.55 .72,.95 .72,1.5A.72,.72 0 0 1 -.72,1.5C-.72,.95 -.32,.55 0,0Z" fill="currentColor"/></g></g></svg>
     <span>Nellitheertha</span>
   </a>
-  <nav class="main-nav" aria-label="Main navigation">
+  <nav class="main-nav" id="main-nav" aria-label="Main navigation">
     <a href="/brahmakalasha/">Brahmakalasha</a>
     <a href={home ? '#pages' : '/#pages'}>About</a>
     <a href={home ? '#visit' : '/visit/'}>Visit</a>
-    <a href={home ? '#contribute' : '/#contribute'}>Contribute</a>
+    <a class="contribute-link" href={home ? '#contribute' : '/#contribute'} data-contribute><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10M7 9h10M7 5h3.5a3.5 3.5 0 0 1 0 7H7l7 7.5"/></svg><span>Contribute</span></a>
   </nav>
-  <LanguageSwitch />
+  <div class="head-end">
+    <LanguageSwitch />
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
 </header>
+<dialog class="contribute-dialog" aria-labelledby="contribute-dialog-title">
+  <div class="cd-body">
+    <button type="button" class="cd-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="contribute-dialog-title">Contribute</h2>
+    <img src="/assets/img/upi-qr.png" alt="UPI QR code for the Sri Somanatheshwara Temple Jeernodhara Samithi account" width="863" height="867" loading="lazy">
+    <p class="cd-id"><span>9986376974@kbl</span><button type="button" class="copy-id" data-copy="9986376974@kbl" aria-label="Copy UPI ID" set:html={COPY_ICON}></button></p>
+    <a class="action primary" href={UPI}>Pay with a UPI app</a>
+    <a class="cd-bank" href="/#contribute">Bank account details</a>
+  </div>
+</dialog>
 {home && (
   /* On the home page the header floats over the dark picture until you scroll past 20px, and again over the forest
      walk while its dark is behind the header: from 40% of a screen into the walk, where the light fade at its top has

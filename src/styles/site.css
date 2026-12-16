@@ -57,10 +57,49 @@ p{text-wrap:pretty}
 .main-nav{display:none;align-items:center;gap:32px;font-size:16px}
 .main-nav a{text-decoration:none;text-underline-offset:6px;min-height:48px;display:inline-flex;align-items:center}
 .main-nav a:hover{text-decoration:underline;text-decoration-color:var(--line)}
+.head-end{display:flex;align-items:center;gap:4px}
+.contribute-link{gap:7px}
+.contribute-link svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.menu-btn{display:none;position:relative;width:48px;height:48px;border:0;padding:0;background:none;color:inherit;cursor:pointer}
+.js .menu-btn{display:block}
+.menu-btn span{position:absolute;left:14px;right:14px;height:2px;border-radius:1px;background:currentColor;transition:transform .25s var(--ease-out),opacity .2s var(--ease-out)}
+.menu-btn span:nth-child(1){top:16px}.menu-btn span:nth-child(2){top:23px}.menu-btn span:nth-child(3){top:30px}
+.menu-open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-open .menu-btn span:nth-child(2){opacity:0}
+.menu-open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(prefers-reduced-motion:reduce){.menu-btn span{transition:none}}
+/* the open menu: the bar is solid even over the home picture */
+.js .site-header.menu-open:not(.solid){background:var(--camphor);color:var(--ink);text-shadow:none;border-bottom-color:oklch(74% .016 240 / .6)}
+.js .site-header.menu-open:not(.solid) .brand svg{color:var(--forest)}
+.js .site-header.menu-open:not(.solid) .language,.js .site-header.menu-open:not(.solid) .language button{color:var(--ink-2)}
+.js .site-header.menu-open:not(.solid) .language button[aria-pressed="true"]{color:var(--ink);text-decoration-color:var(--laterite)}
+.contribute-dialog{padding:0;border:0;border-radius:14px;background:var(--camphor);color:var(--ink);width:min(92vw,360px);max-height:92svh;box-shadow:0 24px 60px -16px oklch(20% .02 45 / .45)}
+.contribute-dialog::backdrop{background:oklch(15% .02 45 / .55)}
+.cd-body{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 24px 24px;text-align:center}
+.cd-body h2{margin:0;font-size:1.35rem}
+.cd-body img{width:min(220px,62vw);height:auto;border-radius:8px}
+.cd-close{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:48px;height:48px;border:0;background:none;color:var(--ink-2);cursor:pointer;border-radius:8px}
+.cd-close:hover,.cd-close:focus-visible{color:var(--ink)}
+.cd-close svg,.copy-id svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cd-id{display:flex;align-items:center;gap:2px;margin:0;font-variant-numeric:tabular-nums}
+.copy-id{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink-2);cursor:pointer;border-radius:8px}
+.copy-id:hover,.copy-id:focus-visible,.copy-id.done{color:var(--ink)}
+.copy-id .i-tick{display:none}
+.copy-id.done .i-copy{display:none}
+.copy-id.done .i-tick{display:inline;stroke-width:2.4}
+.cd-bank{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:5px}
 .language{display:flex;align-items:center;gap:2px;color:var(--ink-2)}
 .language button{border:0;background:transparent;color:var(--ink-2);min-width:48px;min-height:48px;padding:8px;cursor:pointer}
 .language button[lang="kn"]{font-family:var(--serif);font-size:17px}
 .language button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--laterite);text-decoration-thickness:2px;text-underline-offset:7px}
+@media(max-width:699.98px){
+  .language{font-size:14px}
+  .language button{min-width:40px;padding:8px 6px}
+  .language button[lang="kn"]{font-size:15px}
+  .main-nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:6px var(--gutter) 12px;background:var(--camphor);color:var(--ink);text-shadow:none;border-bottom:1px solid oklch(74% .016 240 / .6);box-shadow:0 12px 24px -12px oklch(20% .02 45 / .25)}
+  .menu-open .main-nav{display:flex}
+  .main-nav a{min-height:52px}
+}
 
 /* ---------- shared type ---------- */
 .eyebrow,.chapter{margin:0 0 16px;font-size:13px;font-weight:650;letter-spacing:.1em;color:var(--ink-2)}
@@ -311,6 +350,7 @@ footer a{display:inline-flex;min-height:48px;align-items:center;text-underline-o
 /* ---------- tablet ---------- */
 @media(min-width:700px){
   .main-nav{display:flex}
+  .js .menu-btn{display:none}
   .hero{height:74svh}
   .hero-photo img{object-position:50% 55%}
   .now-next{grid-template-columns:1fr 1.35fr;gap:30px}
