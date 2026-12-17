@@ -755,3 +755,7 @@ body[data-language="kn"] .en-only{display:none!important}
 .copy-btn.done{color:var(--ink)}
 .copy-btn.done .i-copy{display:none}
 .copy-btn.done .i-tick{display:inline;stroke-width:2.4}
+/* The Brahmakalasha page during the festival: today (scripts/today.ts). */
+.day-nav a.today{outline:2px solid var(--ink);outline-offset:3px}
+.today-mark{margin:14px 0 -8px;font-size:14px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--laterite)}
+.today-mark [lang="kn"]{letter-spacing:0;text-transform:none}

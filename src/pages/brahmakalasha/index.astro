@@ -22,7 +22,7 @@ const inv = (await getEntry('invitation', 'invitation'))!.data;
   <Updates kind="recent" />
   <h2 id="programme"><Both en="Programme" kn={inv.kn?.programme_title} /></h2>
   <ol class="day-nav" aria-label="Days">
-    {groups.map((g) => <li><a href={`#dec-${g.day}`} class={g.day === 25 ? 'key' : undefined}><span class="dn">{g.day}</span><span class="wd">{g.weekday.slice(0, 3)}</span></a></li>)}
+    {groups.map((g) => <li><a data-day={g.day} href={`#dec-${g.day}`} class={g.day === 25 ? 'key' : undefined}><span class="dn">{g.day}</span><span class="wd">{g.weekday.slice(0, 3)}</span></a></li>)}
   </ol>
   {groups.map((g) => <ProgrammeDay group={g} />)}
   <h2 id="instructions"><Both en="Special instructions" kn={inv.kn?.special_instructions_heading} /></h2>
@@ -30,4 +30,5 @@ const inv = (await getEntry('invitation', 'invitation'))!.data;
     {inv.special_instructions.map((x, i) => <li><Both en={x} kn={inv.kn?.special_instructions[i]} /></li>)}
   </ol>
   <BankDetails bank={inv.bank} kn={inv.kn?.bank} />
+  <script src="../../scripts/today.ts"></script>
 </Page>

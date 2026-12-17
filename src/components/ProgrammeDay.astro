@@ -10,6 +10,7 @@ const knDay = group.blocks.find((b) => b.kn)?.kn;
 const only = (has: unknown, cls: string) => (has ? `${cls} en-only` : cls);
 ---
 <section class="day" id={id} aria-labelledby={`${id}-title`}>
+  <p class="today-mark" hidden><Both en="Today" kn="ಇಂದು" /></p>
   <h2 id={`${id}-title`}><Both en={`${group.weekday}, ${group.day} December`} kn={knDay?.heading} /></h2>
   {group.blocks.map((block) => (
     <>
